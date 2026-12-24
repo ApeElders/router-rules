@@ -28,6 +28,7 @@
 | `openclash/rule-providers.ruby` | **规则集定义**（21 条 `ruby_merge_hash`，MetaCubeX mrs）→ 贴覆写脚本 / `[Overwrite]` |
 | `openclash/rules-snippet.list` | **规则引用**（`- RULE-SET,名,策略组` + 兜底）→ 贴「自定义规则」 |
 | `openclash/ApeElders-config.yaml` | **完整配置模板**（代理组 + 21 个 rule-providers + 规则；订阅地址留空待填） |
+| `openclash/ape-rules.json` | **指令集数据版**（21 个 rule-provider 定义 + 22 条 rules；路由器覆写脚本每次来拉这个，改它=改分流） |
 | `openclash/overwrite-module.conf` | **覆写模块**：自动下载上面的模板 + 用 `EN_KEY1` 注入订阅地址 + 切换配置（每天 05:00） |
 | `backup/2026-12-24/` | 2026-12-24 从路由器扒下来的原始快照（已脱敏） |
 | `scripts/` | 定时同步（扒上游）与规则减法 |
