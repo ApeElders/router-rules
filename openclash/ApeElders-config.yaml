@@ -1,0 +1,377 @@
+# ============================================================================
+# ApeElders · 我的 OpenClash / mihomo 完整配置文件（模板）
+#
+# 用法（任选其一）：
+#  A. 订阅地址法：复制本文件（或 fork 仓库）→ 把下面 proxy-providers → Airport → url
+#     改成你自己的机场订阅地址 → 在 OpenClash「配置订阅」把它当订阅地址填（或「配置管理」上传）
+#  B. 覆盖模块法：OpenClash 覆写模块里用 ENV 变量注入订阅地址（见 README「傻瓜式接入」）
+# 改规则：直接改本仓库的 rule-providers / rules（同步改 openclash/rule-providers.ruby +
+#         rules-snippet.list），OpenClash 重新更新订阅即生效。
+# 策略组：🚀 节点选择 / 🌍 国外媒体 / 📲 电报信息 / Ⓜ️ 微软服务 / 🍎 苹果服务 /
+#        🎯 全球直连 / 🛑 全球拦截 / 🐟 漏网之鱼 ……（OpenClash 默认组名，别改名）
+# ⚠️ 本模板按 ApeElders 个人口味，拿去用风险自负（见 README 免责声明）
+# 生成时间 2026-12-24，源自路由器运行配置（已脱敏）
+# ============================================================================
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: 0.0.0.0:9090
+proxy-providers:
+  Airport:
+    type: http
+    url: <在这里填你的机场订阅地址>
+    interval: 3600
+    path: ./proxy_provider/Airport.yaml
+    header:
+      User-Agent:
+      - clash-verge/v2.4.5
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    override:
+      skip-cert-verify: true
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  use:
+  - Airport
+  filter: .*
+  proxies:
+  - ♻️ 自动选择
+  - DIRECT
+- name: ♻️ 自动选择
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  use:
+  - Airport
+  filter: .*
+- name: 🌍 国外媒体
+  type: select
+  use:
+  - Airport
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+- name: 📢 谷歌FCM
+  type: select
+  use:
+  - Airport
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+- name: 📲 电报信息
+  type: select
+  use:
+  - Airport
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+- name: Ⓜ️ 微软服务
+  type: select
+  use:
+  - Airport
+  filter: .*
+  proxies:
+  - 🎯 全球直连
+  - 🚀 节点选择
+- name: 🍎 苹果服务
+  type: select
+  use:
+  - Airport
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🛑 全球拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🍃 应用净化
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🆎 AdBlock
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  use:
+  - Airport
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+rules:
+- RULE-SET,private,🎯 全球直连
+- RULE-SET,ads,🛑 全球拦截
+- RULE-SET,cn-domain,🎯 全球直连
+- RULE-SET,openai,🚀 节点选择
+- RULE-SET,anthropic,🚀 节点选择
+- RULE-SET,ai-non-cn,🚀 节点选择
+- RULE-SET,google,🚀 节点选择
+- RULE-SET,google-ip,🚀 节点选择,no-resolve
+- RULE-SET,youtube,🌍 国外媒体
+- RULE-SET,netflix,🌍 国外媒体
+- RULE-SET,spotify,🌍 国外媒体
+- RULE-SET,telegram,📲 电报信息
+- RULE-SET,telegram-ip,📲 电报信息,no-resolve
+- RULE-SET,twitter,🚀 节点选择
+- RULE-SET,facebook,🚀 节点选择
+- RULE-SET,instagram,🚀 节点选择
+- RULE-SET,github,🚀 节点选择
+- RULE-SET,microsoft,Ⓜ️ 微软服务
+- RULE-SET,apple,🍎 苹果服务
+- RULE-SET,geolocation-non-cn,🚀 节点选择
+- RULE-SET,cn-ip,🎯 全球直连,no-resolve
+- GEOIP,CN,🎯 全球直连
+- MATCH,🐟 漏网之鱼
+rule-providers:
+  private:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+    path: ./rule_provider/private.mrs
+    interval: 86400
+  ads:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs
+    path: ./rule_provider/ads.mrs
+    interval: 86400
+  cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    path: ./rule_provider/cn-domain.mrs
+    interval: 86400
+  cn-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
+    path: ./rule_provider/cn-ip.mrs
+    interval: 86400
+  openai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs
+    path: ./rule_provider/openai.mrs
+    interval: 86400
+  anthropic:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs
+    path: ./rule_provider/anthropic.mrs
+    interval: 86400
+  ai-non-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
+    path: ./rule_provider/ai-non-cn.mrs
+    interval: 86400
+  google:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs
+    path: ./rule_provider/google.mrs
+    interval: 86400
+  google-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs
+    path: ./rule_provider/google-ip.mrs
+    interval: 86400
+  youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+    path: ./rule_provider/youtube.mrs
+    interval: 86400
+  netflix:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs
+    path: ./rule_provider/netflix.mrs
+    interval: 86400
+  spotify:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs
+    path: ./rule_provider/spotify.mrs
+    interval: 86400
+  telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+    path: ./rule_provider/telegram.mrs
+    interval: 86400
+  telegram-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+    path: ./rule_provider/telegram-ip.mrs
+    interval: 86400
+  twitter:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs
+    path: ./rule_provider/twitter.mrs
+    interval: 86400
+  facebook:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/facebook.mrs
+    path: ./rule_provider/facebook.mrs
+    interval: 86400
+  instagram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/instagram.mrs
+    path: ./rule_provider/instagram.mrs
+    interval: 86400
+  github:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
+    path: ./rule_provider/github.mrs
+    interval: 86400
+  microsoft:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
+    path: ./rule_provider/microsoft.mrs
+    interval: 86400
+  apple:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
+    path: ./rule_provider/apple.mrs
+    interval: 86400
+  geolocation-non-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
+    path: ./rule_provider/geolocation-non-cn.mrs
+    interval: 86400
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  listen: 0.0.0.0:7874
+  respect-rules: false
+  nameserver:
+  - 114.114.114.114
+  - 119.29.29.29
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  default-nameserver:
+  - 114.114.114.114
+  - 119.29.29.29
+  - 223.5.5.5
+  fake-ip-filter:
+  - rule-set:cn-domain
+  use-hosts: true
+redir-port: 7892
+tproxy-port: 7895
+mixed-port: 7893
+secret: ''
+bind-address: '*'
+external-ui: /usr/share/openclash/ui
+external-ui-name: metacubexd
+external-ui-url: https://codeload.github.com/MetaCubeX/metacubexd/zip/refs/heads/gh-pages
+keep-alive-interval: 15
+keep-alive-idle: 600
+ipv6: false
+tcp-concurrent: true
+unified-delay: true
+find-process-mode: 'off'
+experimental:
+  quic-go-disable-gso: true
+geox-url:
+  mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
+  geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+sniffer:
+  enable: true
+  override-destination: false
+  sniff:
+    QUIC:
+      ports:
+      - 443
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: false
+  force-domain:
+  - +.netflix.com
+  - +.nflxvideo.net
+  - +.amazonaws.com
+  - +.media.dssott.com
+  skip-domain:
+  - Mijia Cloud
+  - dlg.io.mi.com
+  - +.oray.com
+  - +.sunlogin.net
+  - +.push.apple.com
+  parse-pure-ip: true
+profile:
+  store-selected: true
+  store-fake-ip: true
+ntp:
+  enable: true
+  server: time.apple.com
+  port: 123
+  interval: 30
+  write-to-system: true
+hosts:
+  openwrt.lan: lan
+  immortalwrt.lan: lan
+  lede.lan: lan
+  router.lan: lan
+  iStoreOS.lan: lan

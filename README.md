@@ -24,46 +24,76 @@
 | `openclash/custom_rules.list` | OpenClash 自定义规则（去广告规则集、本地网段直连等） |
 | `openclash/custom_rules_2.list` | 底部插入的规则（PT 直连的 AND 规则） |
 | `openclash/custom_overwrite.append.sh` | 追加进路由器 `openclash_custom_overwrite.sh` 的覆写段：把 rule-provider URL 全部指向本仓库 |
-| `openclash/my-rules.yaml` | **我的指令集**（直连 / 禁止 / 代理三类，126 条；classical 规则集，傻瓜式复制即用） |
+| `openclash/my-rules.yaml` | 备选·手写版指令集（classical，126 条：直连 / 禁止 / 代理；v1，已被下面两件取代） |
+| `openclash/rule-providers.ruby` | **规则集定义**（21 条 `ruby_merge_hash`，MetaCubeX mrs）→ 贴覆写脚本 / `[Overwrite]` |
+| `openclash/rules-snippet.list` | **规则引用**（`- RULE-SET,名,策略组` + 兜底）→ 贴「自定义规则」 |
+| `openclash/ApeElders-config.yaml` | **完整配置模板**（代理组 + 21 个 rule-providers + 规则；订阅地址留空待填） |
+| `openclash/overwrite-module.conf` | **覆写模块**：自动下载上面的模板 + 用 `EN_KEY1` 注入订阅地址 + 切换配置（每天 05:00） |
 | `backup/2026-12-24/` | 2026-12-24 从路由器扒下来的原始快照（已脱敏） |
 | `scripts/` | 定时同步（扒上游）与规则减法 |
 
-## 🥢 我的指令集 · 傻瓜式接入（最省事的用法）
+## 🥢 傻瓜式接入：我的分流指令集（复制即用）
 
-**只要「哪些网址直连 / 禁止访问 / 走代理」这份清单的，复制下面这一段就行** —— 不用 Fork、不用下载。
+**只想「哪些网址直连 / 禁止访问 / 走代理」，复制下面两段就行**——不用 Fork、不用下载。
+规则集用 **MetaCubeX 官方 mrs 规则集**（体积小加载快），策略组名用 OpenClash 默认组名
+（`🚀 节点选择` / `🌍 国外媒体` / `📲 电报信息` / `Ⓜ️ 微软服务` / `🍎 苹果服务` / `🎯 全球直连` / `🛑 全球拦截`）。
 
-文件：`openclash/my-rules.yaml`（mihomo 规则集，`behavior: classical`）
-改动**自动同步**：文件在 `main` 分支，raw 地址永远返回最新版，OpenClash 按 `interval` 自动拉新版（想立刻生效就重载/重启 OpenClash）。
+### ① 规则集定义 → 粘贴到「覆写脚本」（或覆写模块的 `[Overwrite]` 段）
 
-在 OpenClash 的「覆写设置 → 规则设置 → 自定义规则」（或你自己的覆写文件）里加上：
+整段在 [`openclash/rule-providers.ruby`](openclash/rule-providers.ruby)，21 条规则集：
+`private`（私有地址直连）、`ads`（广告拦截）、`cn-domain` / `cn-ip`（国内直连）、
+`openai` / `anthropic` / `ai-non-cn`（AI 走节点）、`google`、`google-ip`、`youtube`、`netflix`、`spotify`、
+`telegram`、`telegram-ip`、`twitter`、`facebook`、`instagram`、`github`、`microsoft`、`apple`、
+`geolocation-non-cn`（国外大集合）。
 
-```yaml
-rule-providers:
-  ape-rules:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/ApeElders/router-rules/main/openclash/my-rules.yaml"
-    path: ./rule_provider/ape-rules.yaml
-    interval: 86400
+格式：每条一行 `ruby_merge_hash "$CONFIG_FILE" "['rule-providers']" "'<名字>'=>{...}"`，
+`behavior` 按 geosite → `domain`、geoip → `ipcidr`，`format` 统一 `mrs`，`interval` 86400。
 
-rules:
-  - RULE-SET,ape-rules,🚀 节点选择
+### ② 规则引用 → 粘贴到「自定义规则」
+
+整段在 [`openclash/rules-snippet.list`](openclash/rules-snippet.list)，**顺序＝优先级**：
+
+```
+- RULE-SET,private,🎯 全球直连
+- RULE-SET,ads,🛑 全球拦截
+- RULE-SET,cn-domain,🎯 全球直连
+- RULE-SET,openai,🚀 节点选择
+- RULE-SET,anthropic,🚀 节点选择
+- RULE-SET,ai-non-cn,🚀 节点选择
+- RULE-SET,google,🚀 节点选择
+- RULE-SET,google-ip,🚀 节点选择,no-resolve
+- RULE-SET,youtube,🌍 国外媒体
+- RULE-SET,netflix,🌍 国外媒体
+- RULE-SET,spotify,🌍 国外媒体
+- RULE-SET,telegram,📲 电报信息
+- RULE-SET,telegram-ip,📲 电报信息,no-resolve
+- RULE-SET,twitter,🚀 节点选择
+- RULE-SET,facebook,🚀 节点选择
+- RULE-SET,instagram,🚀 节点选择
+- RULE-SET,github,🚀 节点选择
+- RULE-SET,microsoft,Ⓜ️ 微软服务
+- RULE-SET,apple,🍎 苹果服务
+- RULE-SET,geolocation-non-cn,🚀 节点选择
+- RULE-SET,cn-ip,🎯 全球直连,no-resolve
+- GEOIP,CN,🎯 全球直连
 ```
 
-（把 `RULE-SET` 那行放在 `rules:` 的最前面，别放到 `MATCH` 后面；OpenClash 的「自定义规则」粘贴时注意缩进跟原来的 `rules:` 对齐。）
+⚠️ 两处要改成你自己的：
+- 策略组名用的是 OpenClash 默认组名，你的不叫这个就整体替换；
+- PT/BT 裸 IP 直连那条 AND 规则绑着 NAS IP（`192.168.5.11`），在 `openclash/custom_rules_2.list`，需要就改 IP 照抄。
 
-**这份指令集里有什么**（详见文件里的注释小节）：
-1. **直连**：局域网 / 本机网段、`*.cn`、国内常用站（QQ、阿里、京东、百度、B 站、抖音…）
-2. **禁止访问（拦截）**：广告关键词（adwords、appsflyer…）+ 常见广告/统计域名（doubleclick、googlesyndication、google-analytics…）
-3. **走代理**：AI 服务（openai、claude、huggingface…）、谷歌/油管/社交、GitHub/维基/流媒体
-4. **兜底**：`GEOIP,CN,DIRECT`
+### ③ 进阶：连配置本身都直接用我的仓库（改仓库＝改分流，实时生效）
 
-⚠️ 两件事要改：策略名用的是 OpenClash 默认组名（`🚀 节点选择` / `🛑 全球拦截`）——你的代理组不叫这个就替换成你自己的；
-PT/BT 裸 IP 直连那条 AND 规则跟你家 NAS 的 IP 绑着，**没放进这个集合**（需要就去 `openclash/custom_rules_2.list` 照抄，把 `192.168.5.11` 改成你的 NAS IP）。
-
-想要更狠的去广告，可再加同仓库的两份现成名单（`behavior: domain` + `format: mrs`）：
-`rules/anti-ad.mrs`、`rules/hagezi-pro.mrs`（url 前缀同上）。
+- **完整配置模板**：[`openclash/ApeElders-config.yaml`](openclash/ApeElders-config.yaml)
+  —— 一份能直接跑的 mihomo 配置（含代理组、rule-providers、rules）。
+  复制（或 fork）后把它里面 `proxy-providers → Airport → url` 换成你的机场订阅地址，
+  在 OpenClash「配置管理」上传，或当订阅地址填。**以后仓库改规则，OpenClash 更新订阅/重启就同步**。
+- **覆写模块（自动注入订阅地址）**：[`openclash/overwrite-module.conf`](openclash/overwrite-module.conf)
+  —— 在 OpenClash「覆写模块」里用「订阅链接」添加这个文件（raw 地址），
+  模块变量 `EN_KEY1` 填你自己的机场订阅地址；模块每天定时下载我的模板、把订阅地址写进去并切换配置。
+- **备选（v1 手写版）**：`openclash/my-rules.yaml` 是一份 classical 规则集（直连/禁止/代理三类手写域名），
+  用法：加一个 `rule-provider`（`behavior: classical`）指它 + 一行 `RULE-SET,ape-rules,🚀 节点选择`。
+  已有 ①② 的情况下不需要它。
 
 ## 别人拿去怎么用
 

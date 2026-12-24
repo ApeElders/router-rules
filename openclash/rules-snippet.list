@@ -1,0 +1,51 @@
+# ============================================================================
+# ApeElders · 规则引用（粘贴到 OpenClash 自定义规则，顺序就是优先级，从上到下）
+# 规则集名称 必须和 openclash/rule-providers.ruby 里定义的名字完全一致
+# 策略组名用 OpenClash 默认组名；你自己的组名不一样就整体替换
+# ============================================================================
+
+# 局域网 / 私有地址 → 直连
+- RULE-SET,private,🎯 全球直连
+# 广告 / 追踪 → 拦截
+- RULE-SET,ads,🛑 全球拦截
+# 国内域名 → 直连
+- RULE-SET,cn-domain,🎯 全球直连
+# OpenAI / ChatGPT → 节点选择
+- RULE-SET,openai,🚀 节点选择
+# Anthropic / Claude → 节点选择
+- RULE-SET,anthropic,🚀 节点选择
+# 国外 AI 服务 → 节点选择
+- RULE-SET,ai-non-cn,🚀 节点选择
+# 谷歌域名 → 节点选择
+- RULE-SET,google,🚀 节点选择
+# 谷歌 IP → 节点选择
+- RULE-SET,google-ip,🚀 节点选择,no-resolve
+# YouTube → 国外媒体
+- RULE-SET,youtube,🌍 国外媒体
+# Netflix → 国外媒体
+- RULE-SET,netflix,🌍 国外媒体
+# Spotify → 国外媒体
+- RULE-SET,spotify,🌍 国外媒体
+# Telegram 域名 → 电报信息
+- RULE-SET,telegram,📲 电报信息
+# Telegram IP → 电报信息
+- RULE-SET,telegram-ip,📲 电报信息,no-resolve
+# X / Twitter → 节点选择
+- RULE-SET,twitter,🚀 节点选择
+# Facebook → 节点选择
+- RULE-SET,facebook,🚀 节点选择
+# Instagram → 节点选择
+- RULE-SET,instagram,🚀 节点选择
+# GitHub → 节点选择
+- RULE-SET,github,🚀 节点选择
+# 微软 → 微软服务
+- RULE-SET,microsoft,Ⓜ️ 微软服务
+# 苹果 → 苹果服务
+- RULE-SET,apple,🍎 苹果服务
+# 国外常见域名大集合 → 节点选择
+- RULE-SET,geolocation-non-cn,🚀 节点选择
+# 国内 IP → 直连
+- RULE-SET,cn-ip,🎯 全球直连,no-resolve
+
+# 兜底：中国 IP 直连（其余走主配置的 MATCH）
+- GEOIP,CN,🎯 全球直连
