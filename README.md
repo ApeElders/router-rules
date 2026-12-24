@@ -23,7 +23,7 @@
 | `openclash/dog.yaml.sanitized` | 运行配置快照（**脱敏**：secret、订阅地址、认证已打码，不能直接当配置用） |
 | `openclash/custom_rules.list` | OpenClash 自定义规则（去广告规则集、本地网段直连等） |
 | `openclash/custom_rules_2.list` | 底部插入的规则（PT 直连的 AND 规则） |
-| `openclash/custom_overwrite.append.sh` | 追加进路由器 `openclash_custom_overwrite.sh` 的覆写段：把 rule-provider URL 全部指向本仓库 |
+| `openclash/custom_overwrite.append.sh` | 追加进路由器 `openclash_custom_overwrite.sh` 的覆写段（**v2**）：rule-providers 换成 21 个 MetaCubeX mrs + rules 换成 24 条（含 PT 直连 AND / GEOIP,CN / MATCH）+ fake-ip-filter 指 cn-domain + proxy-providers 走 DIRECT |
 | `openclash/my-rules.yaml` | 备选·手写版指令集（classical，126 条：直连 / 禁止 / 代理；v1，已被下面两件取代） |
 | `openclash/rule-providers.ruby` | **规则集定义**（21 条 `ruby_merge_hash`，MetaCubeX mrs）→ 贴覆写脚本 / `[Overwrite]` |
 | `openclash/rules-snippet.list` | **规则引用**（`- RULE-SET,名,策略组` + 兜底）→ 贴「自定义规则」 |
@@ -110,13 +110,13 @@
 
 ## 规则源自持（本仓库自己怎么用）
 
-```
-rule-providers.*.url = https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/<文件名>
-```
+**2026-12-24 已切到 v2**：路由器 `/etc/openclash/custom/openclash_custom_overwrite.sh` 的 v2 段每次生成配置时：
+把 `rule-providers` 换成 21 个 MetaCubeX mrs 规则集、`rules` 换成 24 条
+（21 条 RULE-SET + `GEOIP,CN` + NAS 的 PT 直连 AND + `MATCH,🐟 漏网之鱼`）、
+`dns.fake-ip-filter` 的 `rule-set:oc-cn-domain` → `rule-set:cn-domain`、`proxy-providers.proxy=DIRECT`。
+（旧版 31 个 ACL4SSR 规则集已不再引用，文件还留在路由器 `rule_provider/` 里没删。）
 
-由路由器上的 `openclash_custom_overwrite.sh` 在每次生成配置时自动改写（不用手工改 yaml，订阅更新也冲不掉）。
-
-回滚：`router-backup/2026-12-24/`（工作区本地） + 路由器 `/root/openclash-backup-20261224.tar.gz`。
+回滚：`router-backup/2026-12-24-v2/`（工作区本地） + 路由器 `/root/openclash-backup-20261224-v2.tar.gz` + `/root/oc-bak-v2/`。
 
 ## 规则减法（定期清理）
 
