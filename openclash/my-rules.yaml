@@ -1,0 +1,156 @@
+# ============================================================================
+# ApeElders · 我的指令集（Clash / mihomo rule-set · behavior: classical）
+#
+# 这是什么：我（ApeElders）路由器上的个人分流指令 ——
+#          「哪些网址直连 / 哪些网址禁止访问 / 哪些网址走代理」。
+# 怎么用（傻瓜式）：在 OpenClash 里加一个 rule-provider 指向本文件的 raw 地址，
+#   再加一行 RULE-SET（整段可直接复制 README 的「我的指令集 · 傻瓜式接入」）：
+#     https://raw.githubusercontent.com/ApeElders/router-rules/main/openclash/my-rules.yaml
+# 改了会同步吗：会。文件在 main 分支，raw 地址永远返回最新版本；改完提交即可，
+#   OpenClash 按 interval 自动拉新版（想立刻生效：重载/重启 OpenClash）。
+# 说明：策略名用的是 OpenClash 默认的代理组名（🚀 节点选择 / 🎯 全球直连 / 🛑 全球拦截）；
+#   你的组名不一样就把下面三处替换成你自己的组名。
+# ⚠️ 个人自用口味，不保证适合任何人，拿去用风险自负。
+# ============================================================================
+payload:
+
+  # ══ 1. 局域网 / 本机 → 直连 ═══════════════════════════════════════════
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+
+  # ══ 2. 禁止访问（广告 / 追踪）→ 拦截 ═══════════════════════════════
+  # 2.1 广告关键词（老牌广告 SDK 域名片段）
+  - DOMAIN-KEYWORD,admarvel,🛑 全球拦截
+  - DOMAIN-KEYWORD,admaster,🛑 全球拦截
+  - DOMAIN-KEYWORD,adsage,🛑 全球拦截
+  - DOMAIN-KEYWORD,adsensor,🛑 全球拦截
+  - DOMAIN-KEYWORD,adsmogo,🛑 全球拦截
+  - DOMAIN-KEYWORD,adsrvmedia,🛑 全球拦截
+  - DOMAIN-KEYWORD,adsserving,🛑 全球拦截
+  - DOMAIN-KEYWORD,adsystem,🛑 全球拦截
+  - DOMAIN-KEYWORD,adwords,🛑 全球拦截
+  - DOMAIN-KEYWORD,applovin,🛑 全球拦截
+  - DOMAIN-KEYWORD,appsflyer,🛑 全球拦截
+  - DOMAIN-KEYWORD,domob,🛑 全球拦截
+  - DOMAIN-KEYWORD,duomeng,🛑 全球拦截
+  - DOMAIN-KEYWORD,dwtrack,🛑 全球拦截
+  - DOMAIN-KEYWORD,guanggao,🛑 全球拦截
+  - DOMAIN-KEYWORD,omgmta,🛑 全球拦截
+  - DOMAIN-KEYWORD,omgmtaw,🛑 全球拦截
+  - DOMAIN-KEYWORD,omniture,🛑 全球拦截
+  - DOMAIN-KEYWORD,partnerad,🛑 全球拦截
+  - DOMAIN-KEYWORD,pingfore,🛑 全球拦截
+  - DOMAIN-KEYWORD,socdm,🛑 全球拦截
+  - DOMAIN-KEYWORD,supersonicads,🛑 全球拦截
+  - DOMAIN-KEYWORD,wlmonitor,🛑 全球拦截
+  - DOMAIN-KEYWORD,zjtoolbar,🛑 全球拦截
+  # 2.2 常见广告 / 统计域名
+  - DOMAIN-SUFFIX,doubleclick.net,🛑 全球拦截
+  - DOMAIN-SUFFIX,googlesyndication.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,googleadservices.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,googleads.g.doubleclick.net,🛑 全球拦截
+  - DOMAIN-SUFFIX,adservice.google.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,ads.youtube.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,google-analytics.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,googletagmanager.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,googletagservices.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,app-measurement.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,adnxs.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,adsrvr.org,🛑 全球拦截
+  - DOMAIN-SUFFIX,advertising.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,criteo.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,taboola.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,outbrain.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,scorecardresearch.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,umeng.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,umeng.co,🛑 全球拦截
+  - DOMAIN-SUFFIX,cnzz.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,talkingdata.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,pangle.io,🛑 全球拦截
+  - DOMAIN-SUFFIX,gdt.qq.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,ad.xiaomi.com,🛑 全球拦截
+  - DOMAIN-SUFFIX,ad.mi.com,🛑 全球拦截
+
+  # ══ 3. 国内站点 → 直连（不走代理、不掉速）════════════════════════════
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,taobao.com,DIRECT
+  - DOMAIN-SUFFIX,tmall.com,DIRECT
+  - DOMAIN-SUFFIX,alipay.com,DIRECT
+  - DOMAIN-SUFFIX,jd.com,DIRECT
+  - DOMAIN-SUFFIX,baidu.com,DIRECT
+  - DOMAIN-SUFFIX,bilibili.com,DIRECT
+  - DOMAIN-SUFFIX,hdslb.com,DIRECT
+  - DOMAIN-SUFFIX,douyin.com,DIRECT
+  - DOMAIN-SUFFIX,bytedance.com,DIRECT
+  - DOMAIN-SUFFIX,mi.com,DIRECT
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,126.com,DIRECT
+  - DOMAIN-SUFFIX,dingtalk.com,DIRECT
+  - DOMAIN-SUFFIX,aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,alicdn.com,DIRECT
+  - DOMAIN-SUFFIX,cnblogs.com,DIRECT
+  - DOMAIN-SUFFIX,gitee.com,DIRECT
+  - DOMAIN-KEYWORD,alipay,DIRECT
+  - DOMAIN-KEYWORD,alicdn,DIRECT
+  - DOMAIN-KEYWORD,360buy,DIRECT
+  - DOMAIN-KEYWORD,jdpay,DIRECT
+  - DOMAIN-KEYWORD,bilibili,DIRECT
+  - DOMAIN-KEYWORD,qhimg,DIRECT
+
+  # ══ 4. 需要走代理的站点 → 节点 ═════════════════════════════════════
+  # 4.1 AI 服务
+  - DOMAIN-SUFFIX,openai.com,🚀 节点选择
+  - DOMAIN-SUFFIX,chatgpt.com,🚀 节点选择
+  - DOMAIN-SUFFIX,oaistatic.com,🚀 节点选择
+  - DOMAIN-SUFFIX,oaiusercontent.com,🚀 节点选择
+  - DOMAIN-SUFFIX,anthropic.com,🚀 节点选择
+  - DOMAIN-SUFFIX,claude.ai,🚀 节点选择
+  - DOMAIN-SUFFIX,claudeusercontent.com,🚀 节点选择
+  - DOMAIN-SUFFIX,perplexity.ai,🚀 节点选择
+  - DOMAIN-SUFFIX,poe.com,🚀 节点选择
+  - DOMAIN-SUFFIX,huggingface.co,🚀 节点选择
+  - DOMAIN-SUFFIX,cursor.sh,🚀 节点选择
+  - DOMAIN-SUFFIX,cursor.com,🚀 节点选择
+  # 4.2 谷歌 / 油管 / 社交
+  - DOMAIN-KEYWORD,google,🚀 节点选择
+  - DOMAIN-KEYWORD,googleapis,🚀 节点选择
+  - DOMAIN-KEYWORD,googleusercontent,🚀 节点选择
+  - DOMAIN-KEYWORD,youtube,🚀 节点选择
+  - DOMAIN-KEYWORD,ytimg,🚀 节点选择
+  - DOMAIN-KEYWORD,googlevideo,🚀 节点选择
+  - DOMAIN-KEYWORD,facebook,🚀 节点选择
+  - DOMAIN-KEYWORD,fbcdn,🚀 节点选择
+  - DOMAIN-KEYWORD,instagram,🚀 节点选择
+  - DOMAIN-KEYWORD,twitter,🚀 节点选择
+  - DOMAIN-KEYWORD,telegram,🚀 节点选择
+  - DOMAIN-KEYWORD,whatsapp,🚀 节点选择
+  - DOMAIN-KEYWORD,blogspot,🚀 节点选择
+  - DOMAIN-KEYWORD,sci-hub,🚀 节点选择
+  # 4.3 代码 / 资讯 / 影音
+  - DOMAIN-SUFFIX,github.com,🚀 节点选择
+  - DOMAIN-SUFFIX,githubusercontent.com,🚀 节点选择
+  - DOMAIN-SUFFIX,github.io,🚀 节点选择
+  - DOMAIN-SUFFIX,gitlab.com,🚀 节点选择
+  - DOMAIN-SUFFIX,wikipedia.org,🚀 节点选择
+  - DOMAIN-SUFFIX,wikimedia.org,🚀 节点选择
+  - DOMAIN-SUFFIX,reddit.com,🚀 节点选择
+  - DOMAIN-SUFFIX,discord.com,🚀 节点选择
+  - DOMAIN-SUFFIX,dropbox.com,🚀 节点选择
+  - DOMAIN-SUFFIX,spotify.com,🚀 节点选择
+  - DOMAIN-SUFFIX,netflix.com,🚀 节点选择
+  - DOMAIN-SUFFIX,tiktok.com,🚀 节点选择
+  - DOMAIN-SUFFIX,nytimes.com,🚀 节点选择
+  - DOMAIN-SUFFIX,medium.com,🚀 节点选择
+
+  # ══ 5. 兜底：国内 IP → 直连（其余按主配置 MATCH 走）══════════════
+  - GEOIP,CN,DIRECT
