@@ -4,12 +4,6 @@
 # 策略组名用 OpenClash 默认组名；你自己的组名不一样就整体替换
 # ============================================================================
 
-# YouTube → 国外媒体
-- RULE-SET,youtube,🌍 国外媒体
-# Netflix → 国外媒体
-- RULE-SET,netflix,🌍 国外媒体
-# Spotify → 国外媒体
-- RULE-SET,spotify,🌍 国外媒体
 # 局域网 / 私有地址 → 直连
 - RULE-SET,private,🎯 全球直连
 # 广告 / 追踪 → 拦截
@@ -22,6 +16,12 @@
 - RULE-SET,anthropic,🚀 节点选择
 # 国外 AI 服务 → 节点选择
 - RULE-SET,ai-non-cn,🚀 节点选择
+# YouTube → 国外媒体
+- RULE-SET,youtube,🌍 国外媒体
+# Netflix → 国外媒体
+- RULE-SET,netflix,🌍 国外媒体
+# Spotify → 国外媒体
+- RULE-SET,spotify,🌍 国外媒体
 # 谷歌域名 → 节点选择
 - RULE-SET,google,🚀 节点选择
 # 谷歌 IP → 节点选择
