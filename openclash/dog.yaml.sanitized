@@ -1,0 +1,539 @@
+# ApeElders/router-rules — 运行配置快照（脱敏：secret / 订阅地址 / 认证已打码）
+# 原件在路由器 /etc/openclash/dog.yaml（由 OpenClash 从订阅模板生成 + 自定义规则合并）
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: 0.0.0.0:9090
+proxy-providers:
+  Provider_BF7733:
+    type: http
+    url: REDACTED_SUBSCRIPTION_URL
+    interval: 3600
+    path: ./proxy_provider/Provider_BF7733.yaml
+    header:
+      User-Agent:
+      - clash-verge/v2.4.5
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    override:
+      skip-cert-verify: true
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  use:
+  - Provider_BF7733
+  filter: .*
+  proxies:
+  - ♻️ 自动选择
+  - DIRECT
+- name: ♻️ 自动选择
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  use:
+  - Provider_BF7733
+  filter: .*
+- name: 🌍 国外媒体
+  type: select
+  use:
+  - Provider_BF7733
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+- name: 📢 谷歌FCM
+  type: select
+  use:
+  - Provider_BF7733
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+- name: 📲 电报信息
+  type: select
+  use:
+  - Provider_BF7733
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+- name: Ⓜ️ 微软服务
+  type: select
+  use:
+  - Provider_BF7733
+  filter: .*
+  proxies:
+  - 🎯 全球直连
+  - 🚀 节点选择
+- name: 🍎 苹果服务
+  type: select
+  use:
+  - Provider_BF7733
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🛑 全球拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🍃 应用净化
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🆎 AdBlock
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  use:
+  - Provider_BF7733
+  filter: .*
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+rules:
+- RULE-SET,LocalAreaNetwork (Domain),🎯 全球直连
+- RULE-SET,LocalAreaNetwork (IP-CIDR),🎯 全球直连,no-resolve
+- RULE-SET,UnBan (Domain),🎯 全球直连
+- RULE-SET,anti-ad,🛑 全球拦截
+- RULE-SET,hagezi-pro,🛑 全球拦截
+- DOMAIN-KEYWORD,admarvel,🛑 全球拦截
+- DOMAIN-KEYWORD,admaster,🛑 全球拦截
+- DOMAIN-KEYWORD,adsage,🛑 全球拦截
+- DOMAIN-KEYWORD,adsensor,🛑 全球拦截
+- DOMAIN-KEYWORD,adsmogo,🛑 全球拦截
+- DOMAIN-KEYWORD,adsrvmedia,🛑 全球拦截
+- DOMAIN-KEYWORD,adsserving,🛑 全球拦截
+- DOMAIN-KEYWORD,adsystem,🛑 全球拦截
+- DOMAIN-KEYWORD,adwords,🛑 全球拦截
+- DOMAIN-KEYWORD,applovin,🛑 全球拦截
+- DOMAIN-KEYWORD,appsflyer,🛑 全球拦截
+- DOMAIN-KEYWORD,domob,🛑 全球拦截
+- DOMAIN-KEYWORD,duomeng,🛑 全球拦截
+- DOMAIN-KEYWORD,dwtrack,🛑 全球拦截
+- DOMAIN-KEYWORD,guanggao,🛑 全球拦截
+- DOMAIN-KEYWORD,omgmta,🛑 全球拦截
+- DOMAIN-KEYWORD,omniture,🛑 全球拦截
+- DOMAIN-KEYWORD,partnerad,🛑 全球拦截
+- DOMAIN-KEYWORD,pingfore,🛑 全球拦截
+- DOMAIN-KEYWORD,socdm,🛑 全球拦截
+- DOMAIN-KEYWORD,supersonicads,🛑 全球拦截
+- DOMAIN-KEYWORD,wlmonitor,🛑 全球拦截
+- DOMAIN-KEYWORD,zjtoolbar,🛑 全球拦截
+- RULE-SET,BanAD (Domain),🛑 全球拦截
+- DOMAIN-KEYWORD,omgmtaw,🍃 应用净化
+- RULE-SET,BanProgramAD (Domain),🍃 应用净化
+- RULE-SET,BanProgramAD (IP-CIDR),🍃 应用净化,no-resolve
+- RULE-SET,BanEasyList (Domain),🆎 AdBlock
+- RULE-SET,BanEasyList (IP-CIDR),🆎 AdBlock,no-resolve
+- RULE-SET,BanEasyListChina (Domain),🆎 AdBlock
+- RULE-SET,BanEasyListChina (IP-CIDR),🆎 AdBlock,no-resolve
+- RULE-SET,BanEasyPrivacy (Domain),🆎 AdBlock
+- RULE-SET,BanEasyPrivacy (IP-CIDR),🆎 AdBlock,no-resolve
+- RULE-SET,GoogleFCM (Domain),📢 谷歌FCM
+- RULE-SET,GoogleFCM (IP-CIDR),📢 谷歌FCM,no-resolve
+- RULE-SET,GoogleCN (Domain),🎯 全球直连
+- RULE-SET,SteamCN (Domain),🎯 全球直连
+- DOMAIN-KEYWORD,1drv,Ⓜ️ 微软服务
+- DOMAIN-KEYWORD,microsoft,Ⓜ️ 微软服务
+- RULE-SET,Microsoft (Domain),Ⓜ️ 微软服务
+- RULE-SET,Apple (Domain),🍎 苹果服务
+- RULE-SET,Apple (IP-CIDR),🍎 苹果服务,no-resolve
+- RULE-SET,Telegram (Domain),📲 电报信息
+- RULE-SET,Telegram (IP-CIDR),📲 电报信息,no-resolve
+- DOMAIN-KEYWORD,abematv.akamaized.net,🌍 国外媒体
+- DOMAIN-KEYWORD,avoddashs,🌍 国外媒体
+- DOMAIN-KEYWORD,bbcfmt,🌍 国外媒体
+- DOMAIN-KEYWORD,uk-live,🌍 国外媒体
+- DOMAIN-KEYWORD,voddazn,🌍 国外媒体
+- DOMAIN-KEYWORD,hbogoasia,🌍 国外媒体
+- DOMAIN-KEYWORD,jooxweb-api,🌍 国外媒体
+- DOMAIN-KEYWORD,japonx,🌍 国外媒体
+- DOMAIN-KEYWORD,japronx,🌍 国外媒体
+- DOMAIN-KEYWORD,nowtv100,🌍 国外媒体
+- DOMAIN-KEYWORD,rthklive,🌍 国外媒体
+- DOMAIN-KEYWORD,apiproxy-device-prod-nlb-,🌍 国外媒体
+- DOMAIN-KEYWORD,dualstack.apiproxy-,🌍 国外媒体
+- DOMAIN-KEYWORD,netflixdnstest,🌍 国外媒体
+- DOMAIN-KEYWORD,nivod,🌍 国外媒体
+- DOMAIN-KEYWORD,olevod,🌍 国外媒体
+- DOMAIN-KEYWORD,-spotify-,🌍 国外媒体
+- DOMAIN-KEYWORD,spotify.com,🌍 国外媒体
+- DOMAIN-KEYWORD,tiktokcdn,🌍 国外媒体
+- DOMAIN-KEYWORD,ttvnw,🌍 国外媒体
+- DOMAIN-KEYWORD,youtube,🌍 国外媒体
+- RULE-SET,ProxyMedia (Domain),🌍 国外媒体
+- RULE-SET,ProxyMedia (IP-CIDR),🌍 国外媒体,no-resolve
+- DOMAIN-KEYWORD,1e100,🚀 节点选择
+- DOMAIN-KEYWORD,abema,🚀 节点选择
+- DOMAIN-KEYWORD,appledaily,🚀 节点选择
+- DOMAIN-KEYWORD,avtb,🚀 节点选择
+- DOMAIN-KEYWORD,beetalk,🚀 节点选择
+- DOMAIN-KEYWORD,blogspot,🚀 节点选择
+- DOMAIN-KEYWORD,dropbox,🚀 节点选择
+- DOMAIN-KEYWORD,facebook,🚀 节点选择
+- DOMAIN-KEYWORD,fbcdn,🚀 节点选择
+- DOMAIN-KEYWORD,github,🚀 节点选择
+- DOMAIN-KEYWORD,gmail,🚀 节点选择
+- DOMAIN-KEYWORD,google,🚀 节点选择
+- DOMAIN-KEYWORD,instagram,🚀 节点选择
+- DOMAIN-KEYWORD,porn,🚀 节点选择
+- DOMAIN-KEYWORD,sci-hub,🚀 节点选择
+- DOMAIN-KEYWORD,spotify,🚀 节点选择
+- DOMAIN-KEYWORD,telegram,🚀 节点选择
+- DOMAIN-KEYWORD,twitter,🚀 节点选择
+- DOMAIN-KEYWORD,whatsapp,🚀 节点选择
+- DOMAIN-KEYWORD,youtube,🚀 节点选择
+- DOMAIN-KEYWORD,anthropic,🚀 节点选择
+- DOMAIN-KEYWORD,antigravity,🚀 节点选择
+- DOMAIN-KEYWORD,claude,🚀 节点选择
+- DOMAIN-KEYWORD,openai,🚀 节点选择
+- DOMAIN-KEYWORD,uk-live,🚀 节点选择
+- DOMAIN-KEYWORD,1drv,🚀 节点选择
+- DOMAIN-KEYWORD,onedrive,🚀 节点选择
+- DOMAIN-KEYWORD,skydrive,🚀 节点选择
+- DOMAIN-KEYWORD,ttvnw,🚀 节点选择
+- RULE-SET,ProxyLite (Domain),🚀 节点选择
+- RULE-SET,ProxyLite (IP-CIDR),🚀 节点选择,no-resolve
+- DOMAIN-KEYWORD,360buy,🎯 全球直连
+- DOMAIN-KEYWORD,alicdn,🎯 全球直连
+- DOMAIN-KEYWORD,alimama,🎯 全球直连
+- DOMAIN-KEYWORD,alipay,🎯 全球直连
+- DOMAIN-KEYWORD,appzapp,🎯 全球直连
+- DOMAIN-KEYWORD,baidupcs,🎯 全球直连
+- DOMAIN-KEYWORD,bilibili,🎯 全球直连
+- DOMAIN-KEYWORD,ccgslb,🎯 全球直连
+- DOMAIN-KEYWORD,chinacache,🎯 全球直连
+- DOMAIN-KEYWORD,duobao,🎯 全球直连
+- DOMAIN-KEYWORD,jdpay,🎯 全球直连
+- DOMAIN-KEYWORD,moke,🎯 全球直连
+- DOMAIN-KEYWORD,qhimg,🎯 全球直连
+- DOMAIN-KEYWORD,vpimg,🎯 全球直连
+- DOMAIN-KEYWORD,xiami,🎯 全球直连
+- DOMAIN-KEYWORD,xiaomi,🎯 全球直连
+- RULE-SET,ChinaDomain (Domain),🎯 全球直连
+- RULE-SET,ChinaDomain (IP-CIDR),🎯 全球直连,no-resolve
+- RULE-SET,ChinaCompanyIp (IP-CIDR),🎯 全球直连,no-resolve
+- GEOIP,CN,🎯 全球直连
+- AND,((SRC-IP-CIDR,192.168.5.11/32),(NOT,((DST-PORT,80))),(NOT,((DST-PORT,443))),(NOT,((DST-PORT,8080))),(NOT,((DST-PORT,8443)))),DIRECT
+- MATCH,🐟 漏网之鱼
+rule-providers:
+  LocalAreaNetwork (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/LocalAreaNetwork-domain-63529b1b6cb83a24.yaml
+    path: ./rule_provider/LocalAreaNetwork-domain-63529b1b6cb83a24.yaml
+    format: yaml
+    interval: 86400
+  LocalAreaNetwork (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/LocalAreaNetwork-ipcidr-63529b1b6cb83a24.yaml
+    path: ./rule_provider/LocalAreaNetwork-ipcidr-63529b1b6cb83a24.yaml
+    format: yaml
+    interval: 86400
+  UnBan (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/UnBan-domain-6919fcc2db6d77c8.yaml
+    path: ./rule_provider/UnBan-domain-6919fcc2db6d77c8.yaml
+    format: yaml
+    interval: 86400
+  BanAD (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanAD-domain-4a2eed6ca3c5a2f0.yaml
+    path: ./rule_provider/BanAD-domain-4a2eed6ca3c5a2f0.yaml
+    format: yaml
+    interval: 86400
+  BanProgramAD (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanProgramAD-domain-af3d222fc969fe7e.yaml
+    path: ./rule_provider/BanProgramAD-domain-af3d222fc969fe7e.yaml
+    format: yaml
+    interval: 86400
+  BanProgramAD (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanProgramAD-ipcidr-af3d222fc969fe7e.yaml
+    path: ./rule_provider/BanProgramAD-ipcidr-af3d222fc969fe7e.yaml
+    format: yaml
+    interval: 86400
+  BanEasyList (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanEasyList-domain-6ecf4b255cf38439.yaml
+    path: ./rule_provider/BanEasyList-domain-6ecf4b255cf38439.yaml
+    format: yaml
+    interval: 86400
+  BanEasyList (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanEasyList-ipcidr-6ecf4b255cf38439.yaml
+    path: ./rule_provider/BanEasyList-ipcidr-6ecf4b255cf38439.yaml
+    format: yaml
+    interval: 86400
+  BanEasyListChina (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanEasyListChina-domain-157b515028f63f42.yaml
+    path: ./rule_provider/BanEasyListChina-domain-157b515028f63f42.yaml
+    format: yaml
+    interval: 86400
+  BanEasyListChina (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanEasyListChina-ipcidr-157b515028f63f42.yaml
+    path: ./rule_provider/BanEasyListChina-ipcidr-157b515028f63f42.yaml
+    format: yaml
+    interval: 86400
+  BanEasyPrivacy (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanEasyPrivacy-domain-f892adf761808b53.yaml
+    path: ./rule_provider/BanEasyPrivacy-domain-f892adf761808b53.yaml
+    format: yaml
+    interval: 86400
+  BanEasyPrivacy (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/BanEasyPrivacy-ipcidr-f892adf761808b53.yaml
+    path: ./rule_provider/BanEasyPrivacy-ipcidr-f892adf761808b53.yaml
+    format: yaml
+    interval: 86400
+  GoogleFCM (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/GoogleFCM-domain-bbb8bb433dda2222.yaml
+    path: ./rule_provider/GoogleFCM-domain-bbb8bb433dda2222.yaml
+    format: yaml
+    interval: 86400
+  GoogleFCM (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/GoogleFCM-ipcidr-bbb8bb433dda2222.yaml
+    path: ./rule_provider/GoogleFCM-ipcidr-bbb8bb433dda2222.yaml
+    format: yaml
+    interval: 86400
+  GoogleCN (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/GoogleCN-domain-fb1b21db3096092a.yaml
+    path: ./rule_provider/GoogleCN-domain-fb1b21db3096092a.yaml
+    format: yaml
+    interval: 86400
+  SteamCN (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/SteamCN-domain-7feebe17be6ca1c4.yaml
+    path: ./rule_provider/SteamCN-domain-7feebe17be6ca1c4.yaml
+    format: yaml
+    interval: 86400
+  Microsoft (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/Microsoft-domain-92400a9c1625f158.yaml
+    path: ./rule_provider/Microsoft-domain-92400a9c1625f158.yaml
+    format: yaml
+    interval: 86400
+  Apple (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/Apple-domain-ca113e7592b8efe4.yaml
+    path: ./rule_provider/Apple-domain-ca113e7592b8efe4.yaml
+    format: yaml
+    interval: 86400
+  Apple (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/Apple-ipcidr-ca113e7592b8efe4.yaml
+    path: ./rule_provider/Apple-ipcidr-ca113e7592b8efe4.yaml
+    format: yaml
+    interval: 86400
+  Telegram (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/Telegram-domain-5a3df6bfedea6549.yaml
+    path: ./rule_provider/Telegram-domain-5a3df6bfedea6549.yaml
+    format: yaml
+    interval: 86400
+  Telegram (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/Telegram-ipcidr-5a3df6bfedea6549.yaml
+    path: ./rule_provider/Telegram-ipcidr-5a3df6bfedea6549.yaml
+    format: yaml
+    interval: 86400
+  ProxyMedia (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ProxyMedia-domain-a4a9b038f4b162b4.yaml
+    path: ./rule_provider/ProxyMedia-domain-a4a9b038f4b162b4.yaml
+    format: yaml
+    interval: 86400
+  ProxyMedia (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ProxyMedia-ipcidr-a4a9b038f4b162b4.yaml
+    path: ./rule_provider/ProxyMedia-ipcidr-a4a9b038f4b162b4.yaml
+    format: yaml
+    interval: 86400
+  ProxyLite (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ProxyLite-domain-26d2c997b10875c8.yaml
+    path: ./rule_provider/ProxyLite-domain-26d2c997b10875c8.yaml
+    format: yaml
+    interval: 86400
+  ProxyLite (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ProxyLite-ipcidr-26d2c997b10875c8.yaml
+    path: ./rule_provider/ProxyLite-ipcidr-26d2c997b10875c8.yaml
+    format: yaml
+    interval: 86400
+  ChinaDomain (Domain):
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ChinaDomain-domain-39c4b2afc6807419.yaml
+    path: ./rule_provider/ChinaDomain-domain-39c4b2afc6807419.yaml
+    format: yaml
+    interval: 86400
+  ChinaDomain (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ChinaDomain-ipcidr-39c4b2afc6807419.yaml
+    path: ./rule_provider/ChinaDomain-ipcidr-39c4b2afc6807419.yaml
+    format: yaml
+    interval: 86400
+  ChinaCompanyIp (IP-CIDR):
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ChinaCompanyIp-ipcidr-2389e93b9fdf1b35.yaml
+    path: ./rule_provider/ChinaCompanyIp-ipcidr-2389e93b9fdf1b35.yaml
+    format: yaml
+    interval: 86400
+  oc-cn-domain:
+    type: http
+    interval: 43200
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/oc-cn-domain.mrs
+    path: ./rule_provider/oc-cn-domain.mrs
+  anti-ad:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/anti-ad.mrs
+    path: ./rule_provider/anti-ad.mrs
+    interval: 86400
+  hagezi-pro:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/hagezi-pro.mrs
+    path: ./rule_provider/hagezi-pro.mrs
+    interval: 86400
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  listen: 0.0.0.0:7874
+  respect-rules: false
+  nameserver:
+  - 114.114.114.114
+  - 119.29.29.29
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  default-nameserver:
+  - 114.114.114.114
+  - 119.29.29.29
+  - 223.5.5.5
+  fake-ip-filter:
+  - rule-set:oc-cn-domain
+  use-hosts: true
+redir-port: 7892
+tproxy-port: 7895
+mixed-port: 7893
+secret: REDACTED
+bind-address: '*'
+external-ui: /usr/share/openclash/ui
+external-ui-name: metacubexd
+external-ui-url: https://codeload.github.com/MetaCubeX/metacubexd/zip/refs/heads/gh-pages
+keep-alive-interval: 15
+keep-alive-idle: 600
+ipv6: false
+tcp-concurrent: true
+unified-delay: true
+find-process-mode: 'off'
+experimental:
+  quic-go-disable-gso: true
+geox-url:
+  mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
+  geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+sniffer:
+  enable: true
+  override-destination: false
+  sniff:
+    QUIC:
+      ports:
+      - 443
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: false
+  force-domain:
+  - +.netflix.com
+  - +.nflxvideo.net
+  - +.amazonaws.com
+  - +.media.dssott.com
+  skip-domain:
+  - Mijia Cloud
+  - dlg.io.mi.com
+  - +.oray.com
+  - +.sunlogin.net
+  - +.push.apple.com
+  parse-pure-ip: true
+profile:
+  store-selected: true
+  store-fake-ip: true
+ntp:
+  enable: true
+  server: time.apple.com
+  port: 123
+  interval: 30
+  write-to-system: true
+authentication:
+- REDACTED:REDACTED
+hosts:
+  openwrt.lan: lan
+  immortalwrt.lan: lan
+  lede.lan: lan
+  router.lan: lan
+  iStoreOS.lan: lan

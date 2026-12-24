@@ -1,0 +1,255 @@
+{
+ "describe": "ApeElders 自用路由器规则仓库：每个规则文件的来源与用途。路由器只从本仓库拉规则。",
+ "rule_base_url": "https://raw.githubusercontent.com/ApeElders/router-rules/main/rules",
+ "updated": "2026-12-24",
+ "providers": [
+  {
+   "name": "LocalAreaNetwork (Domain)",
+   "file": "rules/LocalAreaNetwork-domain-63529b1b6cb83a24.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvTG9jYWxBcmVhTmV0d29yay5saXN0",
+   "upstream_direct": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
+  },
+  {
+   "name": "LocalAreaNetwork (IP-CIDR)",
+   "file": "rules/LocalAreaNetwork-ipcidr-63529b1b6cb83a24.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvTG9jYWxBcmVhTmV0d29yay5saXN0",
+   "upstream_direct": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
+  },
+  {
+   "name": "UnBan (Domain)",
+   "file": "rules/UnBan-domain-6919fcc2db6d77c8.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvVW5CYW4ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "BanAD (Domain)",
+   "file": "rules/BanAD-domain-4a2eed6ca3c5a2f0.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuQUQubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "BanProgramAD (Domain)",
+   "file": "rules/BanProgramAD-domain-af3d222fc969fe7e.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuUHJvZ3JhbUFELmxpc3Q",
+   "upstream_direct": null
+  },
+  {
+   "name": "BanProgramAD (IP-CIDR)",
+   "file": "rules/BanProgramAD-ipcidr-af3d222fc969fe7e.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuUHJvZ3JhbUFELmxpc3Q",
+   "upstream_direct": null
+  },
+  {
+   "name": "BanEasyList (Domain)",
+   "file": "rules/BanEasyList-domain-6ecf4b255cf38439.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuRWFzeUxpc3QubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "BanEasyList (IP-CIDR)",
+   "file": "rules/BanEasyList-ipcidr-6ecf4b255cf38439.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuRWFzeUxpc3QubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "BanEasyListChina (Domain)",
+   "file": "rules/BanEasyListChina-domain-157b515028f63f42.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuRWFzeUxpc3RDaGluYS5saXN0",
+   "upstream_direct": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanEasyListChina.list"
+  },
+  {
+   "name": "BanEasyListChina (IP-CIDR)",
+   "file": "rules/BanEasyListChina-ipcidr-157b515028f63f42.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuRWFzeUxpc3RDaGluYS5saXN0",
+   "upstream_direct": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanEasyListChina.list"
+  },
+  {
+   "name": "BanEasyPrivacy (Domain)",
+   "file": "rules/BanEasyPrivacy-domain-f892adf761808b53.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuRWFzeVByaXZhY3kubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "BanEasyPrivacy (IP-CIDR)",
+   "file": "rules/BanEasyPrivacy-ipcidr-f892adf761808b53.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQmFuRWFzeVByaXZhY3kubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "GoogleFCM (Domain)",
+   "file": "rules/GoogleFCM-domain-bbb8bb433dda2222.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvUnVsZXNldC9Hb29nbGVGQ00ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "GoogleFCM (IP-CIDR)",
+   "file": "rules/GoogleFCM-ipcidr-bbb8bb433dda2222.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvUnVsZXNldC9Hb29nbGVGQ00ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "GoogleCN (Domain)",
+   "file": "rules/GoogleCN-domain-fb1b21db3096092a.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvR29vZ2xlQ04ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "SteamCN (Domain)",
+   "file": "rules/SteamCN-domain-7feebe17be6ca1c4.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvUnVsZXNldC9TdGVhbUNOLmxpc3Q",
+   "upstream_direct": null
+  },
+  {
+   "name": "Microsoft (Domain)",
+   "file": "rules/Microsoft-domain-92400a9c1625f158.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvTWljcm9zb2Z0Lmxpc3Q",
+   "upstream_direct": null
+  },
+  {
+   "name": "Apple (Domain)",
+   "file": "rules/Apple-domain-ca113e7592b8efe4.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQXBwbGUubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "Apple (IP-CIDR)",
+   "file": "rules/Apple-ipcidr-ca113e7592b8efe4.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQXBwbGUubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "Telegram (Domain)",
+   "file": "rules/Telegram-domain-5a3df6bfedea6549.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvVGVsZWdyYW0ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "Telegram (IP-CIDR)",
+   "file": "rules/Telegram-ipcidr-5a3df6bfedea6549.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvVGVsZWdyYW0ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "ProxyMedia (Domain)",
+   "file": "rules/ProxyMedia-domain-a4a9b038f4b162b4.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvUHJveHlNZWRpYS5saXN0",
+   "upstream_direct": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list"
+  },
+  {
+   "name": "ProxyMedia (IP-CIDR)",
+   "file": "rules/ProxyMedia-ipcidr-a4a9b038f4b162b4.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvUHJveHlNZWRpYS5saXN0",
+   "upstream_direct": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list"
+  },
+  {
+   "name": "ProxyLite (Domain)",
+   "file": "rules/ProxyLite-domain-26d2c997b10875c8.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvUHJveHlMaXRlLmxpc3Q",
+   "upstream_direct": null
+  },
+  {
+   "name": "ProxyLite (IP-CIDR)",
+   "file": "rules/ProxyLite-ipcidr-26d2c997b10875c8.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvUHJveHlMaXRlLmxpc3Q",
+   "upstream_direct": null
+  },
+  {
+   "name": "ChinaDomain (Domain)",
+   "file": "rules/ChinaDomain-domain-39c4b2afc6807419.yaml",
+   "behavior": "domain",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=3&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQ2hpbmFEb21haW4ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "ChinaDomain (IP-CIDR)",
+   "file": "rules/ChinaDomain-ipcidr-39c4b2afc6807419.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQ2hpbmFEb21haW4ubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "ChinaCompanyIp (IP-CIDR)",
+   "file": "rules/ChinaCompanyIp-ipcidr-2389e93b9fdf1b35.yaml",
+   "behavior": "ipcidr",
+   "format": "yaml",
+   "upstream": "https://api.asailor.org/getruleset?type=4&url=aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FDTDRTU1IvQUNMNFNTUi9tYXN0ZXIvQ2xhc2gvQ2hpbmFDb21wYW55SXAubGlzdA",
+   "upstream_direct": null
+  },
+  {
+   "name": "oc-cn-domain",
+   "file": "rules/oc-cn-domain.mrs",
+   "behavior": "domain",
+   "format": "mrs",
+   "upstream": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs",
+   "upstream_direct": null
+  },
+  {
+   "name": "anti-ad",
+   "file": "rules/anti-ad.mrs",
+   "behavior": "domain",
+   "format": "mrs",
+   "upstream": "https://anti-ad.net/mihomo.mrs",
+   "upstream_direct": null
+  },
+  {
+   "name": "hagezi-pro",
+   "file": "rules/hagezi-pro.mrs",
+   "behavior": "domain",
+   "format": "mrs",
+   "upstream": "https://cdn.jsdelivr.net/gh/MiHomoer/MiHomo-Hagezi@release/HageziPro.mrs",
+   "upstream_direct": null
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+rule-providers:
+  anti-ad:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/anti-ad.mrs"
+    path: ./rule_provider/anti-ad.mrs
+    interval: 86400
+  hagezi-pro:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/hagezi-pro.mrs"
+    path: ./rule_provider/hagezi-pro.mrs
+    interval: 86400
+rules:
+  - RULE-SET,LocalAreaNetwork (Domain),🎯 全球直连
+  - RULE-SET,LocalAreaNetwork (IP-CIDR),🎯 全球直连,no-resolve
+  - RULE-SET,UnBan (Domain),🎯 全球直连
+  - RULE-SET,anti-ad,🛑 全球拦截
+  - RULE-SET,hagezi-pro,🛑 全球拦截
