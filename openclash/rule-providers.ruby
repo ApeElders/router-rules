@@ -12,6 +12,9 @@ ruby_merge_hash "$CONFIG_FILE" "['rule-providers']" "'private'=>{'type'=>'http',
 # ads：广告/追踪（MetaCubeX 汇总）→ 拦截
 ruby_merge_hash "$CONFIG_FILE" "['rule-providers']" "'ads'=>{'type'=>'http', 'behavior'=>'domain', 'format'=>'mrs', 'url'=>'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs', 'path'=>'./rule_provider/ads.mrs', 'interval'=>86400}"
 
+# ads-strong：强广告拦截（hagezi-pro + anti-ad 合并，仓库自己维护，15 天没访问的自动删）
+ruby_merge_hash "$CONFIG_FILE" "['rule-providers']" "'ads-strong'=>{'type'=>'http', 'behavior'=>'domain', 'format'=>'yaml', 'url'=>'https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ads-strong.yaml', 'path'=>'./rule_provider/ads-strong.yaml', 'interval'=>86400}"
+
 # cn-domain：国内域名 → 直连
 ruby_merge_hash "$CONFIG_FILE" "['rule-providers']" "'cn-domain'=>{'type'=>'http', 'behavior'=>'domain', 'format'=>'mrs', 'url'=>'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs', 'path'=>'./rule_provider/cn-domain.mrs', 'interval'=>86400}"
 

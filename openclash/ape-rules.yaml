@@ -65,9 +65,14 @@ rule-providers:
   geolocation-non-cn:
     behavior: domain
     file: geosite/geolocation-!cn.mrs
+  ads-strong:
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ads-strong.yaml
 rules:
 - RULE-SET,private,🎯 全球直连
 - RULE-SET,ads,🛑 全球拦截
+- RULE-SET,ads-strong,🛑 全球拦截
 - RULE-SET,cn-domain,🎯 全球直连
 - RULE-SET,openai,🚀 节点选择
 - RULE-SET,anthropic,🚀 节点选择

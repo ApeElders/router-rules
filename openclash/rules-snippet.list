@@ -8,6 +8,8 @@
 - RULE-SET,private,🎯 全球直连
 # 广告 / 追踪 → 拦截
 - RULE-SET,ads,🛑 全球拦截
+# 强广告拦截（hagezi-pro + anti-ad，仓库 rules/ads-strong.yaml，15 天没人访问的自动删）
+- RULE-SET,ads-strong,🛑 全球拦截
 # 国内域名 → 直连
 - RULE-SET,cn-domain,🎯 全球直连
 # OpenAI / ChatGPT → 节点选择
