@@ -42,10 +42,6 @@
 （Claude Code / Codex / Cursor 这类能操作你机器/文件的），它会自己读完再改。
 
 
-## 相关：工作提示词（AI 用）
-
-作者的宠物品牌业务工作提示词（拜访/周报/月度/口径）单独放在另一个仓库：**[ApeElders/work-prompts](https://github.com/ApeElders/work-prompts)** —— 完全公开，商用、私用都无限制。
-
 ## 怎么改规则、怎么生效
 
 - 想让路由器跟着你的改动走：改 **`openclash/ape-rules.json`**（`rule-providers` 定义 + `rules` 顺序）。
