@@ -70,6 +70,8 @@ async def run(seconds: float):
                     additional_headers={"Authorization": f"Bearer {SECRET}"},
                     open_timeout=5,
                     close_timeout=1,
+                    ping_interval=None,
+                    ping_timeout=None,
                 ) as ws:
                     while time.time() < end:
                         try:
