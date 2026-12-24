@@ -1,0 +1,90 @@
+updated: '2026-12-24'
+_note: ApeElders 分流指令集（数据版）：rule-providers = MetaCubeX mrs 规则集定义；rules = RULE-SET 引用顺序（不含 MATCH/AND 这类环境相关尾巴）
+provider_base: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo
+rule-providers:
+  private:
+    behavior: ipcidr
+    file: geoip/private.mrs
+  ads:
+    behavior: domain
+    file: geosite/category-ads-all.mrs
+  cn-domain:
+    behavior: domain
+    file: geosite/cn.mrs
+  cn-ip:
+    behavior: ipcidr
+    file: geoip/cn.mrs
+  openai:
+    behavior: domain
+    file: geosite/openai.mrs
+  anthropic:
+    behavior: domain
+    file: geosite/anthropic.mrs
+  ai-non-cn:
+    behavior: domain
+    file: geosite/category-ai-!cn.mrs
+  google:
+    behavior: domain
+    file: geosite/google.mrs
+  google-ip:
+    behavior: ipcidr
+    file: geoip/google.mrs
+  youtube:
+    behavior: domain
+    file: geosite/youtube.mrs
+  netflix:
+    behavior: domain
+    file: geosite/netflix.mrs
+  spotify:
+    behavior: domain
+    file: geosite/spotify.mrs
+  telegram:
+    behavior: domain
+    file: geosite/telegram.mrs
+  telegram-ip:
+    behavior: ipcidr
+    file: geoip/telegram.mrs
+  twitter:
+    behavior: domain
+    file: geosite/twitter.mrs
+  facebook:
+    behavior: domain
+    file: geosite/facebook.mrs
+  instagram:
+    behavior: domain
+    file: geosite/instagram.mrs
+  github:
+    behavior: domain
+    file: geosite/github.mrs
+  microsoft:
+    behavior: domain
+    file: geosite/microsoft.mrs
+  apple:
+    behavior: domain
+    file: geosite/apple.mrs
+  geolocation-non-cn:
+    behavior: domain
+    file: geosite/geolocation-!cn.mrs
+rules:
+- RULE-SET,private,🎯 全球直连
+- RULE-SET,ads,🛑 全球拦截
+- RULE-SET,cn-domain,🎯 全球直连
+- RULE-SET,openai,🚀 节点选择
+- RULE-SET,anthropic,🚀 节点选择
+- RULE-SET,ai-non-cn,🚀 节点选择
+- RULE-SET,google,🚀 节点选择
+- RULE-SET,google-ip,🚀 节点选择,no-resolve
+- RULE-SET,youtube,🌍 国外媒体
+- RULE-SET,netflix,🌍 国外媒体
+- RULE-SET,spotify,🌍 国外媒体
+- RULE-SET,telegram,📲 电报信息
+- RULE-SET,telegram-ip,📲 电报信息,no-resolve
+- RULE-SET,twitter,🚀 节点选择
+- RULE-SET,facebook,🚀 节点选择
+- RULE-SET,instagram,🚀 节点选择
+- RULE-SET,github,🚀 节点选择
+- RULE-SET,microsoft,Ⓜ️ 微软服务
+- RULE-SET,apple,🍎 苹果服务
+- RULE-SET,geolocation-non-cn,🚀 节点选择
+- RULE-SET,cn-ip,🎯 全球直连,no-resolve
+- GEOIP,CN,🎯 全球直连
