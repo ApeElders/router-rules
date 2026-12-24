@@ -39,6 +39,15 @@
 不想自己动手：把 **[`openclash/ai-prompt.md`](openclash/ai-prompt.md)** 整份复制给你的 AI
 （Claude Code / Codex / Cursor 这类能操作你机器/文件的），它会自己读完再改。
 
+
+## 我的工作提示词（AI 用）
+
+[`prompts/README.md`](prompts/README.md) · [`prompts/工作提示词.md`](prompts/工作提示词.md)
+
+一份宠物品牌驻地业务的工作提示词（拜访纪要、每日提醒、周报、月度、复购补登记、片区诊断、口径速查…），
+`README.md` 里有一段可以直接丢给别的 AI 的「一步到位」命令。
+
+
 ## 怎么改规则、怎么生效
 
 - 想让路由器跟着你的改动走：改 **`openclash/ape-rules.json`**（`rule-providers` 定义 + `rules` 顺序）。
@@ -67,6 +76,7 @@
 | `openclash/ApeElders-config.yaml` | 完整 mihomo 配置模板（订阅地址要填） |
 | `openclash/overwrite-module.conf` | OpenClash 覆写模块（`EN_KEY1` 注入订阅地址） |
 | `openclash/ai-prompt.md` | 丢给 AI 的接入指令 |
+| `prompts/` | 工作提示词（[README](prompts/README.md) + [工作提示词.md](prompts/工作提示词.md)） |
 | `rules/` | 规则集文件：`ads-strong.yaml`（hagezi-pro+anti-ad 合并，15 天减法）+ 上游同步下来的其它规则集 |
 | `manifest.json` | 每个规则文件的来源与用途 |
 | `scripts/` | 同步上游 / 规则减法 / 连接采集 脚本 |
