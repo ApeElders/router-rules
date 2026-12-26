@@ -1,0 +1,126 @@
+# 时间线（CHANGELOG）
+
+本仓库的所有**新增 / 更新 / 删减**都按时间顺序记在这里（旧 → 新，最新的在最后）。
+自动任务（上游规则同步、ads-strong 更新、规则减法）由脚本自动追加；手动改动也在这里补一行。
+每条后面是 commit 号，想看具体改了什么可以点进 git 历史。
+---
+
+## 2026-12-24 14:20 · Initial commit · `a132076`
+- 新增 `README.md`
+
+## 2026-12-24 14:21 · 导入路由器 OpenClash 规则：31 个 rule-provider + 脱敏配置 + 自定义规则 + 覆写段 · `2ee3e21`
+- 修改 1、新增 44（共 45 个文件）
+  - `(根目录)/`: `README.md`、`manifest.json`
+  - `backup/2026-12-24/`: 8 个文件
+  - `openclash/`: `custom_overwrite.append.sh`、`custom_rules.list`、`custom_rules_2.list`、`dog.yaml.sanitized`
+  - `rules/`: 31 个文件
+
+## 2026-12-24 14:25 · 自动同步上游规则 2026-12-24 14:25 (1 个文件) · `5765135`
+- 修改 `rules/hagezi-pro.mrs`
+
+## 2026-12-24 14:28 · 加入维护脚本：上游同步 / 连接采集 / 规则减法 · `4d60362`
+- 新增 `scripts/conn_record.py`
+- 新增 `scripts/prune_unused.py`
+- 新增 `scripts/sync_upstream.py`
+
+## 2026-12-24 14:30 · conn_record: 关闭 ws 客户端 ping 保活（避免 1011 keepalive timeout 重连） · `d958340`
+- 修改 `scripts/conn_record.py`
+
+## 2026-12-24 23:05 · docs: 面向访问者的说明 + 使用步骤 + 免责声明 · `a12a873`
+- 修改 `README.md`
+
+## 2026-12-24 23:34 · 新增我的指令集 openclash/my-rules.yaml（直连/禁止/代理 一览）+ README 傻瓜式接入说明 · `7dba98d`
+- 修改 `README.md`
+- 新增 `openclash/my-rules.yaml`
+
+## 2026-12-25 00:07 · 新增规则集定义(21个MetaCubeX mrs)+规则引用+完整配置模板+覆写模块；README 傻瓜式接入改版 · `596bc90`
+- 修改 `README.md`
+- 新增 `openclash/ApeElders-config.yaml`
+- 新增 `openclash/overwrite-module.conf`
+- 新增 `openclash/rule-providers.ruby`
+- 新增 `openclash/rules-snippet.list`
+
+## 2026-12-25 00:38 · v2 已上线路由器：custom_overwrite.append.sh 换成 21 个 MetaCubeX mrs + 24 条规则；dog.yaml.sanitized 刷新 · `a42321e`
+- 修改 `README.md`
+- 修改 `openclash/custom_overwrite.append.sh`
+- 修改 `openclash/dog.yaml.sanitized`
+
+## 2026-12-25 00:39 · 新增 openclash/ape-rules.json（路由器覆写脚本每次拉取的数据源：21 provider 定义 + 22 rules） · `95b1ecf`
+- 修改 `README.md`
+- 新增 `openclash/ape-rules.json`
+
+## 2026-12-25 00:40 · 新增 openclash/ape-rules.yaml（同 ape-rules.json 的 YAML 版，raw 取用） · `162345a`
+- 新增 `openclash/ape-rules.yaml`
+
+## 2026-12-25 00:46 · 规则顺序调整：youtube/netflix/spotify 提到 google 之前（否则 youtube 被 geosite google 抢走，走不了国外媒体组） · `912879c`
+- 修改 `openclash/ApeElders-config.yaml`
+- 修改 `openclash/ape-rules.json`
+- 修改 `openclash/ape-rules.yaml`
+- 修改 `openclash/rules-snippet.list`
+
+## 2026-12-25 00:47 · 规则顺序修正：youtube/netflix/spotify 放在 ai 之后、google 之前 · `616937d`
+- 修改 `openclash/ApeElders-config.yaml`
+- 修改 `openclash/ape-rules.json`
+- 修改 `openclash/ape-rules.yaml`
+- 修改 `openclash/rules-snippet.list`
+
+## 2026-12-25 00:48 · 覆写脚本改为拉取 ape-rules.json（v2.1）；dog.yaml.sanitized 刷新 · `acef95c`
+- 修改 `README.md`
+- 修改 `openclash/custom_overwrite.append.sh`
+- 修改 `openclash/dog.yaml.sanitized`
+
+## 2026-12-25 01:03 · ads-strong: hagezi-pro + anti-ad 更新（291142 条） · `4f054a5`
+- 修改 `manifest.json`
+- 新增 `rules/ads-strong.yaml`
+
+## 2026-12-25 01:03 · 接入 ads-strong 强广告拦截（hagezi-pro + anti-ad，15天没访问自动删）；覆写脚本 v2.2 支持 url/format 覆盖 · `7a6f1b2`
+- 修改 6、新增 1（共 7 个文件）
+  - `openclash/`: `ApeElders-config.yaml`、`ape-rules.json`、`ape-rules.yaml`、`custom_overwrite.append.sh`、`rule-providers.ruby`、`rules-snippet.list`
+  - `scripts/`: `router_rules_ads.py`
+
+## 2026-12-25 01:05 · README 改成访客视角；新增 openclash/ai-prompt.md（丢给 AI 的接入指令）；快照刷新（22 providers/25 rules） · `016cb2d`
+- 修改 `README.md`
+- 新增 `openclash/ai-prompt.md`
+- 修改 `openclash/dog.yaml.sanitized`
+
+## 2026-12-25 01:14 · 新增 prompts/（工作提示词公开版 + 用户视角介绍 + 一步到位命令） · `eab38e6`
+- 修改 `README.md`
+- 新增 `prompts/README.md`
+- 新增 `prompts/工作提示词.md`
+
+## 2026-12-25 01:24 · 工作提示词迁出到独立仓库 ApeElders/work-prompts（本仓库只留分流规则） · `63d4cee`
+- 修改 `README.md`
+- 删除 `prompts/README.md`
+- 删除 `prompts/工作提示词.md`
+
+## 2026-12-25 01:30 · README 开头改成人话版（简单易懂） · `1f72a32`
+- 修改 `README.md`
+
+## 2026-12-25 01:31 · 加声明：本仓库内容均由 AI 生成并上传，注意甄别 · `981220c`
+- 修改 `README.md`
+
+## 2026-12-25 01:34 · README 视角改为读者视角；15天措辞改为「我15天内没有访问过的」 · `4267ba5`
+- 修改 `README.md`
+
+## 2026-12-25 01:35 · README 删掉工作提示词相关段落（两个仓库互不指向） · `ec06eb1`
+- 修改 `README.md`
+
+## 2026-12-25 01:41 · README 全文重写：改成通顺自然的中文 · `78e7e23`
+- 修改 `README.md`
+
+## 2026-12-25 04:40 · 自动同步上游规则 2026-12-25 04:40 (1 个文件) · `4f19954`
+- 修改 `rules/oc-cn-domain.mrs`
+
+## 2026-12-26 04:40 · 自动同步上游规则 2026-12-26 04:40 (2 个文件) · `b2552db`
+- 修改 `rules/hagezi-pro.mrs`
+- 修改 `rules/oc-cn-domain.mrs`
+
+## 2026-12-26 09:04 · 新增去广告源 adblockfilters（217heidai 合并规则，241710 条）+ manifest · `6ab1e71`
+- 修改 `manifest.json`
+- 新增 `rules/adblockfilters-domain-921b504746433ed1.yaml`
+
+
+## 2026-12-26 13:13 · 新增仓库时间线 CHANGELOG.md；同步 / ads-strong / 规则减法脚本自动记录
+- 新增 `CHANGELOG.md`（补记本仓库全部历史改动）
+- 修改 `scripts/sync_upstream.py`、`scripts/router_rules_ads.py`、`scripts/prune_unused.py`：每次改动自动追加时间线
+- 修改 `README.md`：写明「所有更新 / 操作 / 删减都记在 CHANGELOG.md」

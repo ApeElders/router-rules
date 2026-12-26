@@ -47,6 +47,23 @@ def log(msg):
     with open(LOG, "a") as f:
         f.write(line + "\n")
 
+CHANGELOG = f"{REPO}/CHANGELOG.md"
+
+
+def changelog_add(title, bullets):
+    """把一条变更记进仓库时间线 CHANGELOG.md（旧 → 新，追加在文件末尾）。"""
+    try:
+        t = open(CHANGELOG, encoding="utf-8").read() if os.path.exists(CHANGELOG) else "# 时间线（CHANGELOG）\n"
+        if t and not t.endswith("\n"):
+            t += "\n"
+        lines = [f"## {time.strftime('%Y-%m-%d %H:%M')} · {title}"]
+        lines += [f"- {b}" for b in bullets]
+        open(CHANGELOG, "w", encoding="utf-8").write(t + "\n" + "\n".join(lines) + "\n")
+    except Exception as e:
+        log(f"changelog write fail: {e}")
+
+
+
 
 def fetch(url, timeout=40):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -99,6 +116,7 @@ def main():
 
     mf = json.load(open(MANIFEST))
     changed, ok, fail = [], 0, []
+    changed_detail = []
     for p in mf["providers"]:
         if only and only != p["name"]:
             continue
@@ -135,6 +153,10 @@ def main():
         ok += 1
         if data != old:
             changed.append(p["name"])
+            if p.get("format", "yaml") == "mrs":
+                changed_detail.append(f"更新 `{p['file']}`（{p['name']}，{n/1024:.0f} KB）")
+            else:
+                changed_detail.append(f"更新 `{p['file']}`（{p['name']}，{n} 条）")
             if not dry:
                 open(path, "wb").write(data)
                 log(f"updated {p['file']} ({p['name']}) -> {n}")
@@ -148,7 +170,8 @@ def main():
         return
 
     if changed:
-        git("add", "-A", "rules")
+        changelog_add("自动同步上游规则", changed_detail)
+        git("add", "-A", "rules", "CHANGELOG.md")
         r = git("commit", "-m", f"自动同步上游规则 {time.strftime('%Y-%m-%d %H:%M')} ({len(changed)} 个文件)")
         if r.returncode != 0:
             log("commit failed: " + (r.stderr or r.stdout)[:300])

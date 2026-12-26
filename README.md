@@ -42,6 +42,8 @@
 
 ## 怎么改规则、怎么生效
 
+> 所有新增 / 更新 / 删减都会记进仓库的 **`CHANGELOG.md`（时间线）**；手动改完也在这里补一行。
+
 - 想让路由器跟着你的改动走：改 **`openclash/ape-rules.json`**（rule-provider 定义 + rules 顺序）。
   仓库里的覆写脚本每次生成配置时都会来拉这个文件——**改完提交，重启 OpenClash 就生效**。
 - 用方式 A 的：直接改 `rule-providers.ruby` / `rules-snippet.list` 里对应的那一行。
@@ -71,6 +73,7 @@
 | `openclash/ai-prompt.md` | 丢给 AI 的接入指令 |
 | `rules/` | 规则集文件：`ads-strong.yaml`（hagezi-pro + anti-ad 合并，15 天减法）和上游同步下来的其它规则集 |
 | `manifest.json` | 每个规则文件的来源与用途 |
+| `CHANGELOG.md` | 时间线：所有更新 / 操作 / 删减都按时间记在这里 |
 | `scripts/` | 同步上游 / 规则减法 / 连接采集 脚本 |
 | `openclash/custom_rules_2.list` | PT/BT 裸 IP 直连的 AND 规则样例（改你自己的 NAS IP） |
 

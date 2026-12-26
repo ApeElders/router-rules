@@ -45,6 +45,23 @@ def log(msg):
     with open(LOG, "a") as f:
         f.write(line + "\n")
 
+CHANGELOG = f"{REPO}/CHANGELOG.md"
+
+
+def changelog_add(title, bullets):
+    """把一条变更记进仓库时间线 CHANGELOG.md（旧 → 新，追加在文件末尾）。"""
+    try:
+        t = open(CHANGELOG, encoding="utf-8").read() if os.path.exists(CHANGELOG) else "# 时间线（CHANGELOG）\n"
+        if t and not t.endswith("\n"):
+            t += "\n"
+        lines = [f"## {time.strftime('%Y-%m-%d %H:%M')} · {title}"]
+        lines += [f"- {b}" for b in bullets]
+        open(CHANGELOG, "w", encoding="utf-8").write(t + "\n" + "\n".join(lines) + "\n")
+    except Exception as e:
+        log(f"changelog write fail: {e}")
+
+
+
 
 def git(*args):
     env = dict(os.environ)
@@ -134,6 +151,10 @@ def main():
     # ---- 3. 写文件 + manifest + commit/push ----
     path = f"{REPO}/{OUT_REL}"
     old_txt = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    try:
+        old_n = len((yaml.safe_load(old_txt) or {}).get("payload") or [])
+    except Exception:
+        old_n = 0
     new_txt = yaml.safe_dump(payload, allow_unicode=True, sort_keys=False, width=100000)
     changed = (new_txt != old_txt)
     log(f"file changed: {changed} ({len(new_txt)} bytes)")
@@ -157,10 +178,18 @@ def main():
     }
     open(mfp, "w", encoding="utf-8").write(json.dumps(mf, ensure_ascii=False, indent=1) + "\n")
 
-    if git("status", "--porcelain", OUT_REL, "manifest.json").stdout.strip() == "":
+    if changed:
+        b = f"更新 `{OUT_REL}`：{old_n} → {len(final)} 条"
+        if old_n and old_n > len(final):
+            b += f"（删 {old_n - len(final)}）"
+        elif old_n and old_n < len(final):
+            b += f"（增 {len(final) - old_n}）"
+        changelog_add("ads-strong 更新（hagezi-pro + anti-ad）", [b])
+
+    if git("status", "--porcelain", OUT_REL, "manifest.json", "CHANGELOG.md").stdout.strip() == "":
         log("nothing to commit")
         return
-    git("add", OUT_REL, "manifest.json")
+    git("add", OUT_REL, "manifest.json", "CHANGELOG.md")
     r = git("commit", "-m", f"ads-strong: hagezi-pro + anti-ad 更新（{len(final)} 条）")
     if r.returncode != 0:
         log("commit failed: " + (r.stderr or r.stdout)[:300])

@@ -38,6 +38,23 @@ def log(msg):
     with open(LOG, "a") as f:
         f.write(line + "\n")
 
+CHANGELOG = f"{REPO}/CHANGELOG.md"
+
+
+def changelog_add(title, bullets):
+    """把一条变更记进仓库时间线 CHANGELOG.md（旧 → 新，追加在文件末尾）。"""
+    try:
+        t = open(CHANGELOG, encoding="utf-8").read() if os.path.exists(CHANGELOG) else "# 时间线（CHANGELOG）\n"
+        if t and not t.endswith("\n"):
+            t += "\n"
+        lines = [f"## {time.strftime('%Y-%m-%d %H:%M')} · {title}"]
+        lines += [f"- {b}" for b in bullets]
+        open(CHANGELOG, "w", encoding="utf-8").write(t + "\n" + "\n".join(lines) + "\n")
+    except Exception as e:
+        log(f"changelog write fail: {e}")
+
+
+
 
 def git(*args):
     env = dict(os.environ)
@@ -129,6 +146,7 @@ def main():
     state.setdefault("files", {})
 
     touched = []
+    touched_detail = []
     for p in targets:
         path = f"{REPO}/{p['file']}"
         d = yaml.safe_load(open(path)) or {}
@@ -141,6 +159,7 @@ def main():
             old = set(state["files"].get(p["file"], []))
             state["files"][p["file"]] = sorted(old | {str(x) for x in removed})
             touched.append(p["file"])
+            touched_detail.append(f"`{p['file']}`：{len(payload)} → {len(kept)} 条（删 {len(removed)}）")
             if not dry:
                 d["payload"] = kept
                 with open(path, "w") as f:
@@ -150,7 +169,8 @@ def main():
         return
     os.makedirs(f"{REPO}/state", exist_ok=True)
     json.dump(state, open(PRUNED_STATE, "w"), ensure_ascii=False, indent=1)
-    git("add", "-A", "rules", "state")
+    changelog_add("规则减法：清理 15 天没连接过的拦截条目", touched_detail)
+    git("add", "-A", "rules", "state", "CHANGELOG.md")
     r = git("commit", "-m", f"规则减法：清理 15 天未连接的拦截条目 ({len(touched)} 个文件)")
     if r.returncode != 0:
         log("commit failed: " + (r.stderr or r.stdout)[:300])
