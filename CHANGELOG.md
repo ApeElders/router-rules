@@ -147,3 +147,6 @@
 
 ## 2026-12-27 04:41 · 自动同步上游规则
 - 更新 `rules/anti-ad.mrs`（anti-ad，877 KB）
+
+## 2026-12-27 04:50 · ads-strong 更新（hagezi-pro + anti-ad）
+- 更新 `rules/ads-strong.yaml`：291142 → 292100 条（增 958）

@@ -270,6 +270,6 @@
    "https://anti-ad.net/domains.txt"
   ],
   "rule": "15 天内连接记录见过才留，没见过删；不足 15 天不做减法",
-  "updated": "2026-12-25"
+  "updated": "2026-12-27"
  }
 }
