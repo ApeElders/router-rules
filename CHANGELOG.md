@@ -5,10 +5,26 @@
 每条后面是 commit 号，想看具体改了什么可以点进 git 历史。
 ---
 
+
+## 版本一览（大改动）
+
+| 版本 | 日期 | 做了什么 |
+|---|---|---|
+| **v1.4** | 2026-12-26 13:13 | 新增仓库时间线 CHANGELOG.md + 自动记时间线 |
+| **v1.3** | 2026-12-26 09:04 | 新增去广告源 adblockfilters（217heidai 合并规则，241,710 条） |
+| **v1.2** | 2026-12-25 01:03 | 接入 ads-strong 强广告拦截（hagezi-pro + anti-ad，15 天没访问自动删） |
+| **v1.1** | 2026-12-25 00:38 | 规则集 v2 上线路由器（21 个 MetaCubeX mrs + 24 条规则） |
+| **v1.0** | 2026-12-24 14:21 | 初次导入：31 个 rule-provider + 脱敏配置 + 自定义规则 + 覆写段 |
+
+> 版本号规则：大改动（换规则集 / 去广告源 / 功能）升一位小数（v1.4 → v1.5）；日常自动同步不升版本。
+> git 里同一个版本也有同名 tag（v1.0 ~ v1.4）。
+
+---
+
 ## 2026-12-24 14:20 · Initial commit · `a132076`
 - 新增 `README.md`
 
-## 2026-12-24 14:21 · 导入路由器 OpenClash 规则：31 个 rule-provider + 脱敏配置 + 自定义规则 + 覆写段 · `2ee3e21`
+## v1.0 · 2026-12-24 14:21 · 导入路由器 OpenClash 规则：31 个 rule-provider + 脱敏配置 + 自定义规则 + 覆写段 · `2ee3e21`
 - 修改 1、新增 44（共 45 个文件）
   - `(根目录)/`: `README.md`、`manifest.json`
   - `backup/2026-12-24/`: 8 个文件
@@ -40,7 +56,7 @@
 - 新增 `openclash/rule-providers.ruby`
 - 新增 `openclash/rules-snippet.list`
 
-## 2026-12-25 00:38 · v2 已上线路由器：custom_overwrite.append.sh 换成 21 个 MetaCubeX mrs + 24 条规则；dog.yaml.sanitized 刷新 · `a42321e`
+## v1.1 · 2026-12-25 00:38 · v2 已上线路由器：custom_overwrite.append.sh 换成 21 个 MetaCubeX mrs + 24 条规则；dog.yaml.sanitized 刷新 · `a42321e`
 - 修改 `README.md`
 - 修改 `openclash/custom_overwrite.append.sh`
 - 修改 `openclash/dog.yaml.sanitized`
@@ -73,7 +89,7 @@
 - 修改 `manifest.json`
 - 新增 `rules/ads-strong.yaml`
 
-## 2026-12-25 01:03 · 接入 ads-strong 强广告拦截（hagezi-pro + anti-ad，15天没访问自动删）；覆写脚本 v2.2 支持 url/format 覆盖 · `7a6f1b2`
+## v1.2 · 2026-12-25 01:03 · 接入 ads-strong 强广告拦截（hagezi-pro + anti-ad，15天没访问自动删）；覆写脚本 v2.2 支持 url/format 覆盖 · `7a6f1b2`
 - 修改 6、新增 1（共 7 个文件）
   - `openclash/`: `ApeElders-config.yaml`、`ape-rules.json`、`ape-rules.yaml`、`custom_overwrite.append.sh`、`rule-providers.ruby`、`rules-snippet.list`
   - `scripts/`: `router_rules_ads.py`
@@ -115,12 +131,16 @@
 - 修改 `rules/hagezi-pro.mrs`
 - 修改 `rules/oc-cn-domain.mrs`
 
-## 2026-12-26 09:04 · 新增去广告源 adblockfilters（217heidai 合并规则，241710 条）+ manifest · `6ab1e71`
+## v1.3 · 2026-12-26 09:04 · 新增去广告源 adblockfilters（217heidai 合并规则，241710 条）+ manifest · `6ab1e71`
 - 修改 `manifest.json`
 - 新增 `rules/adblockfilters-domain-921b504746433ed1.yaml`
 
 
-## 2026-12-26 13:13 · 新增仓库时间线 CHANGELOG.md；同步 / ads-strong / 规则减法脚本自动记录
+## v1.4 · 2026-12-26 13:13 · 新增仓库时间线 CHANGELOG.md；同步 / ads-strong / 规则减法脚本自动记录
 - 新增 `CHANGELOG.md`（补记本仓库全部历史改动）
 - 修改 `scripts/sync_upstream.py`、`scripts/router_rules_ads.py`、`scripts/prune_unused.py`：每次改动自动追加时间线
 - 修改 `README.md`：写明「所有更新 / 操作 / 删减都记在 CHANGELOG.md」
+
+## 2026-12-26 13:17 · CHANGELOG 补版本号（v1.0 ~ v1.4）+ 打 git tag
+- CHANGELOG.md 顶部加「版本一览」表；5 个大改动节点的标题补上 v1.0 ~ v1.4
+- 给对应提交打同名带注释 git tag：v1.0=2ee3e21、v1.1=a42321e、v1.2=7a6f1b2、v1.3=6ab1e71、v1.4=47afbb0
