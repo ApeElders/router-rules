@@ -158,3 +158,7 @@
 - 在 `private` 之后、`ads` 之前加 5 条 DOMAIN 规则 → `🚀 节点选择`：
   `DOMAIN,clientservices.googleapis.com`、`DOMAIN-SUFFIX,gvt1.com`、`gvt2.com`、`gvt3.com`、`googleapis.cn`
 - 同步改 `ape-rules.json` / `ape-rules.yaml` / `ApeElders-config.yaml` / `rules-snippet.list`
+
+## 2026-12-27 21:42 · 加 qichiyu.com 走代理
+- 用户要求：`www.qichiyu.com` 走代理（原来落 MATCH → 🐟 漏网之鱼 → DIRECT）
+- 在 googleapis.cn 白名单后面加 `DOMAIN-SUFFIX,qichiyu.com,🚀 节点选择`（ape-rules.json / ape-rules.yaml / ApeElders-config.yaml / rules-snippet.list）

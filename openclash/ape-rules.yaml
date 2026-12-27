@@ -76,6 +76,7 @@ rules:
 - DOMAIN-SUFFIX,gvt2.com,🚀 节点选择
 - DOMAIN-SUFFIX,gvt3.com,🚀 节点选择
 - DOMAIN-SUFFIX,googleapis.cn,🚀 节点选择
+- DOMAIN-SUFFIX,qichiyu.com,🚀 节点选择
 - RULE-SET,ads,🛑 全球拦截
 - RULE-SET,ads-strong,🛑 全球拦截
 - RULE-SET,cn-domain,🎯 全球直连
