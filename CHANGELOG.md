@@ -162,3 +162,6 @@
 ## 2026-12-27 21:42 · 加 qichiyu.com 走代理
 - 用户要求：`www.qichiyu.com` 走代理（原来落 MATCH → 🐟 漏网之鱼 → DIRECT）
 - 在 googleapis.cn 白名单后面加 `DOMAIN-SUFFIX,qichiyu.com,🚀 节点选择`（ape-rules.json / ape-rules.yaml / ApeElders-config.yaml / rules-snippet.list）
+
+## 2026-12-28 04:41 · 自动同步上游规则
+- 更新 `rules/hagezi-pro.mrs`（hagezi-pro，2047 KB）
