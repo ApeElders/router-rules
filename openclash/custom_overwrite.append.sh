@@ -1,13 +1,15 @@
 # 把这一段追加进路由器的 /etc/openclash/custom/openclash_custom_overwrite.sh（在 exit 0 之前）
 # 2026-12-24 v2.2：每次生成配置时拉仓库 openclash/ape-rules.json（raw→jsdelivr 兜底，失败用内嵌兜底）
+# 2026-12-27 v2.3：多读 ape-rules.json 的 proxy-groups（🇭🇰 谷歌香港 组）插到 proxy-groups 最前面
 #   rule-providers：20 个 MetaCubeX mrs + ads-strong（仓库 yaml，hagezi-pro + anti-ad）
 #   rules：ape-rules.json 的 rules + PT 直连 AND + MATCH；fake-ip-filter 指 cn-domain；proxy-providers DIRECT
-# >>>>>>>>>> ApeElders/router-rules v2.2 (2026-12-24) >>>>>>>>>>
+# >>>>>>>>>> ApeElders/router-rules v2.3 (2026-12-27) >>>>>>>>>>
 # 数据源：仓库 openclash/ape-rules.json（改仓库里的规则 → 路由器下次生成配置时自动跟着变）
 #   1) rule-providers：20 个 MetaCubeX mrs + ads-strong（仓库自建 yaml，hagezi-pro + anti-ad，15 天没访问自动删）
 #   2) rules：ape-rules.json 的 rules（22 条）+ PT 直连 AND + MATCH
 #   3) dns.fake-ip-filter：rule-set:oc-cn-domain -> rule-set:cn-domain
 #   4) proxy-providers proxy=DIRECT（抓订阅不放节点出去）
+#   5) proxy-groups：ape-rules.json 的 proxy-groups（🇭🇰 谷歌香港 url-test 组，use_from 抄 provider）插到最前面
 #   下载失败时用脚本里内嵌的同一份清单兜底，不会把路由器搞挂
 APE_RULES_URL="https://raw.githubusercontent.com/ApeElders/router-rules/main/openclash/ape-rules.json"
 APE_RULES_LOCAL="/tmp/ape-rules.json"
@@ -104,6 +106,19 @@ begin
       ext = (fmt == 'yaml' ? 'yaml' : fmt)
       rp[n] = { 'type' => 'http', 'behavior' => beh, 'format' => fmt, 'url' => url, 'path' => './rule_provider/' + n + '.' + ext, 'interval' => 86400 }
     end
+    if cfg['proxy-groups'].is_a?(Array) && j.is_a?(Hash) && j['proxy-groups'].is_a?(Array)
+      j['proxy-groups'].each do |pgx|
+        next unless pgx.is_a?(Hash) && pgx['name']
+        gd = pgx.dup
+        sf = gd.delete('use_from')
+        if gd['use'].nil? && sf.is_a?(String)
+          bg = cfg['proxy-groups'].find { |x| x.is_a?(Hash) && x['name'] == sf }
+          gd['use'] = bg['use'] if bg && bg['use'].is_a?(Array)
+        end
+        cfg['proxy-groups'].reject! { |x| x.is_a?(Hash) && x['name'] == gd['name'] }
+        cfg['proxy-groups'].unshift(gd)
+      end
+    end
     cfg['rule-providers'] = rp
     cfg['rules'] = rules + [
       'AND,((SRC-IP-CIDR,192.168.5.11/32),(NOT,((DST-PORT,80))),(NOT,((DST-PORT,443))),(NOT,((DST-PORT,8080))),(NOT,((DST-PORT,8443)))),DIRECT',
@@ -122,4 +137,6 @@ rescue Exception => e
   YAML.LOG_ERROR('router-rules v2 overwrite failed,【' + e.message + '】')
 end
 " >> $LOG_FILE 2>&1
-# <<<<<<<<<< ApeElders/router-rules v2.2 <<<<<<<<<<
+# <<<<<<<<<< ApeElders/router-rules v2.3 <<<<<<<<<<
+
+exit 0

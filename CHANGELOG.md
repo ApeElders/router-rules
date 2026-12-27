@@ -10,6 +10,7 @@
 
 | 版本 | 日期 | 做了什么 |
 |---|---|---|
+| **v1.5** | 2026-12-27 13:40 | 新增 `🇭🇰 谷歌香港` 组：谷歌系（google / google-ip / youtube）全部固定走香港 IP |
 | **v1.4** | 2026-12-26 13:13 | 新增仓库时间线 CHANGELOG.md + 自动记时间线 |
 | **v1.3** | 2026-12-26 09:04 | 新增去广告源 adblockfilters（217heidai 合并规则，241,710 条） |
 | **v1.2** | 2026-12-25 01:03 | 接入 ads-strong 强广告拦截（hagezi-pro + anti-ad，15 天没访问自动删） |
@@ -150,3 +151,9 @@
 
 ## 2026-12-27 04:50 · ads-strong 更新（hagezi-pro + anti-ad）
 - 更新 `rules/ads-strong.yaml`：291142 → 292100 条（增 958）
+
+## v1.5 · 2026-12-27 · 谷歌系固定走香港：新增 `🇭🇰 谷歌香港` 组
+- `openclash/ape-rules.json`：新增 `proxy-groups` 段（`🇭🇰 谷歌香港`：url-test + filter `(?i)hong kong|香港` + `use_from: 🚀 节点选择`）；
+  `youtube` / `google` / `google-ip` 三条规则 → `🇭🇰 谷歌香港`
+- 同步 `openclash/ape-rules.yaml`、`openclash/rules-snippet.list`、`openclash/custom_overwrite.append.sh`（覆写脚本 v2.3：生成配置时把 proxy-groups 插到最前）
+- 同步 `README.md`
