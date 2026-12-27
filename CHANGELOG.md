@@ -150,3 +150,11 @@
 
 ## 2026-12-27 04:50 · ads-strong 更新（hagezi-pro + anti-ad）
 - 更新 `rules/ads-strong.yaml`：291142 → 292100 条（增 958）
+
+## 2026-12-27 14:35 · 修 Google Play 更新：4 个必需域名白名单提前（避开 ads-strong / cn-domain）
+- 起因：用户反馈手机 Google Play 更新不了（访问不了更新服务器）
+- 日志里 ads-strong 拦了 `clientservices.googleapis.com`、`beacons.gvt2.com`、`gvt2.com`、`gvt3.com`（gvt2/gvt3 = Play 连接检测域名）
+- `services.googleapis.cn` 被 `cn-domain` 判直连（国行 Google Play 下载域名）
+- 在 `private` 之后、`ads` 之前加 5 条 DOMAIN 规则 → `🚀 节点选择`：
+  `DOMAIN,clientservices.googleapis.com`、`DOMAIN-SUFFIX,gvt1.com`、`gvt2.com`、`gvt3.com`、`googleapis.cn`
+- 同步改 `ape-rules.json` / `ape-rules.yaml` / `ApeElders-config.yaml` / `rules-snippet.list`

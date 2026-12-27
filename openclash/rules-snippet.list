@@ -6,6 +6,12 @@
 
 # 局域网 / 私有地址 → 直连
 - RULE-SET,private,🎯 全球直连
+# Google Play 更新 / 连接检测必要域名（必须放在广告拦截和 cn-domain 之前）
+- DOMAIN,clientservices.googleapis.com,🚀 节点选择
+- DOMAIN-SUFFIX,gvt1.com,🚀 节点选择
+- DOMAIN-SUFFIX,gvt2.com,🚀 节点选择
+- DOMAIN-SUFFIX,gvt3.com,🚀 节点选择
+- DOMAIN-SUFFIX,googleapis.cn,🚀 节点选择
 # 广告 / 追踪 → 拦截
 - RULE-SET,ads,🛑 全球拦截
 # 强广告拦截（hagezi-pro + anti-ad，仓库 rules/ads-strong.yaml，15 天没人访问的自动删）
