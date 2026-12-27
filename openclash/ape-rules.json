@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-24",
- "_note": "ApeElders 分流指令集（数据版）：rule-providers = MetaCubeX mrs 规则集定义；proxy-groups = 需要先建好的策略组（use_from 表示抄该组的 use provider 列表；url-test 自动挑延迟最低的香港节点）；rules = RULE-SET 引用顺序（不含 MATCH/AND 这类环境相关尾巴）",
+ "_note": "ApeElders 分流指令集（数据版）：rule-providers = MetaCubeX mrs 规则集定义；rules = RULE-SET 引用顺序（不含 MATCH/AND 这类环境相关尾巴）",
  "provider_base": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo",
  "rule-providers": {
   "private": {
@@ -93,17 +93,6 @@
    "url": "https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ads-strong.yaml"
   }
  },
- "proxy-groups": [
-  {
-   "name": "🇭🇰 谷歌香港",
-   "type": "url-test",
-   "url": "http://www.gstatic.com/generate_204",
-   "interval": 300,
-   "tolerance": 50,
-   "use_from": "🚀 节点选择",
-   "filter": "(?i)hong kong|香港"
-  }
- ],
  "rules": [
   "RULE-SET,private,🎯 全球直连",
   "RULE-SET,ads,🛑 全球拦截",
@@ -112,11 +101,11 @@
   "RULE-SET,openai,🚀 节点选择",
   "RULE-SET,anthropic,🚀 节点选择",
   "RULE-SET,ai-non-cn,🚀 节点选择",
-  "RULE-SET,youtube,🇭🇰 谷歌香港",
+  "RULE-SET,youtube,🌍 国外媒体",
   "RULE-SET,netflix,🌍 国外媒体",
   "RULE-SET,spotify,🌍 国外媒体",
-  "RULE-SET,google,🇭🇰 谷歌香港",
-  "RULE-SET,google-ip,🇭🇰 谷歌香港,no-resolve",
+  "RULE-SET,google,🚀 节点选择",
+  "RULE-SET,google-ip,🚀 节点选择,no-resolve",
   "RULE-SET,telegram,📲 电报信息",
   "RULE-SET,telegram-ip,📲 电报信息,no-resolve",
   "RULE-SET,twitter,🚀 节点选择",

@@ -17,11 +17,6 @@
 下面的策略组名用的是 OpenClash 默认组（`🚀 节点选择` / `🌍 国外媒体` / `📲 电报信息` / `Ⓜ️ 微软服务` / `🍎 苹果服务` / `🎯 全球直连` / `🛑 全球拦截`）。
 你的组名不一样，就统一替换成你自己的（emoji 和空格都不能差）。
 
-另外还需要一个自建策略组 **`🇭🇰 谷歌香港`**（`url-test`，`filter: (?i)hong kong|香港`，只要香港节点）——
-`google` / `google-ip` / `youtube` 三条规则都走它，**谷歌系全部固定走香港 IP**。
-定义见 `openclash/ape-rules.json` 的 `proxy-groups` 段（`use_from` = 抄哪个组的 provider 列表）。
-不想自建组：把这三条规则改成走 `🚀 节点选择`，再在面板把节点选择固定成香港节点。
-
 ### 方式 A · 两段复制（最省事）
 
 把 [openclash/rule-providers.ruby](openclash/rule-providers.ruby) 整段复制到「覆写脚本」里
@@ -52,8 +47,8 @@
 - 想让路由器跟着你的改动走：改 **`openclash/ape-rules.json`**（rule-provider 定义 + rules 顺序）。
   仓库里的覆写脚本每次生成配置时都会来拉这个文件——**改完提交，重启 OpenClash 就生效**。
 - 用方式 A 的：直接改 `rule-providers.ruby` / `rules-snippet.list` 里对应的那一行。
-- ⚠️ **顺序就是优先级**：`youtube` 要排在 `google` 前面（`geosite/google` 里也包含 youtube 的域名）。
-  2026-12-27 起 `youtube` / `google` / `google-ip` 三条都指向 `🇭🇰 谷歌香港`，谷歌系全部走香港 IP。
+- ⚠️ **顺序就是优先级**：`youtube` / `netflix` / `spotify` 要排在 `google` 前面
+  （`geosite/google` 里也包含 youtube 的域名），不然 youtube 会走 `🚀 节点选择`，而不是 `🌍 国外媒体`。
 - ⚠️ 改完要**重启 OpenClash**（`/etc/init.d/openclash restart`）。
   OpenClash 有「quick start」机制：覆写脚本没变化时，重启**不会**重跑覆写。
   想让它重新拉 `ape-rules.json`：先 touch 一下覆写脚本（或重新生成一次配置），再重启。

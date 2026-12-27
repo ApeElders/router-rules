@@ -18,16 +18,16 @@
 - RULE-SET,anthropic,🚀 节点选择
 # 国外 AI 服务 → 节点选择
 - RULE-SET,ai-non-cn,🚀 节点选择
-# YouTube（谷歌）→ 谷歌香港
-- RULE-SET,youtube,🇭🇰 谷歌香港
+# YouTube → 国外媒体
+- RULE-SET,youtube,🌍 国外媒体
 # Netflix → 国外媒体
 - RULE-SET,netflix,🌍 国外媒体
 # Spotify → 国外媒体
 - RULE-SET,spotify,🌍 国外媒体
-# 谷歌域名 → 谷歌香港
-- RULE-SET,google,🇭🇰 谷歌香港
-# 谷歌 IP → 谷歌香港
-- RULE-SET,google-ip,🇭🇰 谷歌香港,no-resolve
+# 谷歌域名 → 节点选择
+- RULE-SET,google,🚀 节点选择
+# 谷歌 IP → 节点选择
+- RULE-SET,google-ip,🚀 节点选择,no-resolve
 # Telegram 域名 → 电报信息
 - RULE-SET,telegram,📲 电报信息
 # Telegram IP → 电报信息

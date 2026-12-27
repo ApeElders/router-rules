@@ -69,14 +69,6 @@ rule-providers:
     behavior: domain
     format: yaml
     url: https://raw.githubusercontent.com/ApeElders/router-rules/main/rules/ads-strong.yaml
-proxy-groups:
-- name: "🇭🇰 谷歌香港"
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  use_from: "🚀 节点选择"
-  filter: "(?i)hong kong|香港"
 rules:
 - RULE-SET,private,🎯 全球直连
 - RULE-SET,ads,🛑 全球拦截
@@ -85,11 +77,11 @@ rules:
 - RULE-SET,openai,🚀 节点选择
 - RULE-SET,anthropic,🚀 节点选择
 - RULE-SET,ai-non-cn,🚀 节点选择
-- RULE-SET,youtube,🇭🇰 谷歌香港
+- RULE-SET,youtube,🌍 国外媒体
 - RULE-SET,netflix,🌍 国外媒体
 - RULE-SET,spotify,🌍 国外媒体
-- RULE-SET,google,🇭🇰 谷歌香港
-- RULE-SET,google-ip,🇭🇰 谷歌香港,no-resolve
+- RULE-SET,google,🚀 节点选择
+- RULE-SET,google-ip,🚀 节点选择,no-resolve
 - RULE-SET,telegram,📲 电报信息
 - RULE-SET,telegram-ip,📲 电报信息,no-resolve
 - RULE-SET,twitter,🚀 节点选择
