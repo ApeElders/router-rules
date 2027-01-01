@@ -165,3 +165,8 @@
 
 ## 2026-12-28 04:41 · 自动同步上游规则
 - 更新 `rules/hagezi-pro.mrs`（hagezi-pro，2047 KB）
+
+## 2027-01-02 04:41 · 自动同步上游规则
+- 更新 `rules/oc-cn-domain.mrs`（oc-cn-domain，509 KB）
+- 更新 `rules/anti-ad.mrs`（anti-ad，902 KB）
+- 更新 `rules/hagezi-pro.mrs`（hagezi-pro，2069 KB）
