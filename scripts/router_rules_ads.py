@@ -23,7 +23,7 @@ import urllib.request
 
 import yaml
 
-WS = "/vol5/@appshare/octop-native/data/.octop/agents/CEG64E"
+WS = "/vol1/@appshare/octop-native/data/.octop/agents/CEG64E"
 REPO = f"{WS}/generated/router_rules/repo"
 DB = f"{WS}/generated/router_rules/conn_history.sqlite"
 LOG = f"{WS}/generated/router_rules/ads.log"

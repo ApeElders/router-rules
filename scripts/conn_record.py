@@ -11,7 +11,7 @@ import sqlite3
 import sys
 import time
 
-WS = "/vol5/@appshare/octop-native/data/.octop/agents/CEG64E"
+WS = "/vol1/@appshare/octop-native/data/.octop/agents/CEG64E"
 DB = f"{WS}/generated/router_rules/conn_history.sqlite"
 API_HOST = "192.168.5.1:9090"
 SECRET = ""

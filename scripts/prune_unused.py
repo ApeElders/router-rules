@@ -20,7 +20,7 @@ import time
 
 import yaml
 
-WS = "/vol5/@appshare/octop-native/data/.octop/agents/CEG64E"
+WS = "/vol1/@appshare/octop-native/data/.octop/agents/CEG64E"
 REPO = f"{WS}/generated/router_rules/repo"
 DB = f"{WS}/generated/router_rules/conn_history.sqlite"
 PRUNED_STATE = f"{REPO}/state/pruned.json"
