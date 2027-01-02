@@ -1,7 +1,7 @@
 {
  "describe": "ApeElders 自用路由器规则仓库：每个规则文件的来源与用途。路由器只从本仓库拉规则。",
  "rule_base_url": "https://raw.githubusercontent.com/ApeElders/router-rules/main/rules",
- "updated": "2026-12-26",
+ "updated": "2027-01-02",
  "providers": [
   {
    "name": "LocalAreaNetwork (Domain)",
@@ -258,6 +258,14 @@
    "format": "yaml",
    "upstream": "https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.yaml",
    "upstream_direct": "https://github.com/217heidai/adblockfilters"
+  },
+  {
+   "name": "adrules",
+   "file": "rules/adrules.mrs",
+   "behavior": "domain",
+   "format": "mrs",
+   "upstream": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-mihomo.mrs",
+   "upstream_direct": "https://github.com/Cats-Team/AdRules"
   }
  ],
  "ads_strong": {

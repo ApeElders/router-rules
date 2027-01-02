@@ -10,6 +10,7 @@
 
 | 版本 | 日期 | 做了什么 |
 |---|---|---|
+| **v1.5** | 2027-01-02 09:05 | 周巡检新增去广告源 adrules（Cats-Team/AdRules 的 adrules-mihomo.mrs，234,419 条 domain） |
 | **v1.4** | 2026-12-26 13:13 | 新增仓库时间线 CHANGELOG.md + 自动记时间线 |
 | **v1.3** | 2026-12-26 09:04 | 新增去广告源 adblockfilters（217heidai 合并规则，241,710 条） |
 | **v1.2** | 2026-12-25 01:03 | 接入 ads-strong 强广告拦截（hagezi-pro + anti-ad，15 天没访问自动删） |
@@ -170,3 +171,10 @@
 - 更新 `rules/oc-cn-domain.mrs`（oc-cn-domain，509 KB）
 - 更新 `rules/anti-ad.mrs`（anti-ad，902 KB）
 - 更新 `rules/hagezi-pro.mrs`（hagezi-pro，2069 KB）
+
+## v1.5 · 2027-01-02 09:05 · 周巡检：新增去广告源 adrules（Cats-Team/AdRules，adrules-mihomo.mrs，234419 条 domain）
+- 新增 `rules/adrules.mrs`（mrs / domain；234,419 条 `+.域名`；来源 https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-mihomo.mrs）
+- 修改 `manifest.json`：providers 加 adrules，updated → 2027-01-02
+- 修改 `README.md`：免责声明上游名单补 Cats-Team/AdRules、217heidai/adblockfilters
+- 验证：200 下载 2,252,085 字节；mihomo `convert-ruleset domain mrs` 解码 234,419 行全部合法 domain；与 ads-strong(292,100) 重叠 120,090 / 新增 114,329
+- 未动路由器配置、未动 ads-strong、未动 PT 直连 AND 规则
